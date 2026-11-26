@@ -4,9 +4,9 @@
 # them without the user: for each of these actions it asks the user to approve in the UI.
 #   - git commit with --no-verify or -n; a change of core.hooksPath; SOLO_GATE_SKIP;
 #   - a Bash command that touches .githooks/ or .git/solo-qa/ directly;
-#   - `qa-lock.sh lock` over an active lock, or `qa-lock.sh clear` before the slice commit;
+#   - `qa-lock.sh lock` over an active lock, or `qa-lock.sh clear` before the stage commit;
 #   - an edit of scripts/gate.sh, .githooks/*, .claude/settings*.json, .claude/hooks/*,
-#     or of a QA test that is locked for the current slice.
+#     or of a QA test that is locked for the current stage.
 # Limits: a Bash command can still change a file in ways this text check does not see. It stops
 # shortcuts and accidents; git's pre-commit hook is the enforcement.
 input="$(cat)"
@@ -49,8 +49,8 @@ case "$tool" in
         [ -f "$gitdir/solo-qa/$id/files.sha" ] || continue
         if [ "$action" = lock ]; then
           ask "this replaces the active QA lock of $id (new or changed QA tests)"
-        elif [ -z "$(git -C "$root" log -1 --format=%H --grep="^Solo-Slice: $id\$" 2>/dev/null)" ]; then
-          ask "this clears the QA lock of $id before its slice commit exists"
+        elif [ -z "$(git -C "$root" log -1 -E --format=%H --grep="^Solo-(Stage|Slice): $id\$" 2>/dev/null)" ]; then
+          ask "this clears the QA lock of $id before its stage commit exists"
         fi
       done
     fi

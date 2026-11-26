@@ -2,16 +2,15 @@
 
 # Solo
 
-**Build a new product alone with Claude Code — and keep cognitive ownership of it.**
+**Build a new product alone with Claude Code. You design it; Claude builds it.**
 
-From a raw idea to working software, in small, verified slices that you understand.
-
-You are the CTO and Product Owner. An architect, a QA engineer and a reviewer from another AI model prepare and check the work, and a git gate keeps a red commit out of your history.
+You tell the idea and the plan. Before each stage, Claude says what it will do and waits for your «go».
+No interviews, no option menus — and a git gate keeps a red commit out of your history.
 
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Cognitive ownership](https://img.shields.io/badge/cognitive-ownership-8250df)
-![Gate tests](https://img.shields.io/badge/gate%20tests-26%2F26-2ea44f)
+![Gate tests](https://img.shields.io/badge/gate%20tests-31%2F31-2ea44f)
 ![Writing: ASD-STE100](https://img.shields.io/badge/writing-ASD--STE100-1f6feb)
 
 </div>
@@ -20,97 +19,92 @@ You are the CTO and Product Owner. An architect, a QA engineer and a reviewer fr
 
 ## Why Solo
 
-Heavy spec-driven frameworks make you write team documents (architecture docs, ADRs, API contracts,
-task graphs) before the first line of code. On a new product you throw most of them away at the
-first pivot. Plain "vibe coding" goes fast, but then you get no spec, no tests you can trust and
-no review.
-
-Solo sits between the two. It keeps the discipline that pays off for **one person** and drops
-the ceremony:
+Heavy spec-driven frameworks interview you, write team documents and make a plan for you before
+the first line of code. Plain "vibe coding" goes fast, but you lose the plan, the tests and the
+control. Solo keeps you in the architect's seat and keeps the discipline that pays off for one
+person:
 
 | Solo keeps | Solo drops |
 |---|---|
-| A one-page spec as the source of truth | Arc42, C4 diagrams, ADR files, OpenAPI |
-| Vertical slices of ≤ 3 hours, each one tried for real | Task graphs and tracker exports |
+| Your idea and your plan, on disk, in your own words | Interviews, question rounds, «which assumptions are wrong?» |
+| A short talk before each stage: «What I will do» → your «go» | Option menus to pick from |
+| One recommendation when you ask for a proposal | A plan that the tool writes for you |
 | State on disk, so `/clear` and restarts lose nothing | Long chat sessions that drift |
-| Test-first and an independent review — **where the risk is** | The same heavy process for every change |
-| A copy-ready handoff with the next command after every stage | "What do I do now?" |
+| Each stage run for real, one commit per stage | Arc42, C4 diagrams, ADR files, OpenAPI, task graphs |
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
-| Plain, controlled English: everything Solo writes follows [ASD-STE100](https://www.asd-ste100.org/) | Long, vague prose |
-| SOLID design at solo scale: one responsibility per module, external services behind small interfaces | Layers and DI containers for a future that may never come |
+| Architect, QA and a cross-model review — **when you ask** | The same heavy process for every change |
+| Files in [ASD-STE100](https://www.asd-ste100.org/) English; the chat in your language | Long, vague prose |
 
 ## Keep cognitive ownership
 
-AI can write code faster than you can read it. Then the product works, but you do not know why,
-and you cannot change it safely. **Solo keeps cognitive ownership with you:** you understand every
-part of your product, and you make every decision. The agents do the typing and the checking.
+AI can write code faster than you can read it. Then the product works, but you do not know why.
+**Solo keeps cognitive ownership with you:** you design every part, and you accept every stage
+before Claude builds it.
 
 | How Solo keeps you the owner | What it does |
 |---|---|
-| **You write the WHAT** | The spec is one page, from your words. Claude asks; it does not invent the product. |
-| **You make each decision** | The architect gives 1–3 options with their costs. QA lists the questions that the spec does not answer. You choose. |
-| **Every decision has a reason on disk** | `docs/DECISIONS.md` keeps one line for each: the decision, why, and when to revisit it. |
-| **Diffs small enough to read** | A slice is at most 3 hours of work: one commit, one thing that you can try. |
-| **The handoff tells you what to read** | Each stage names the files to review and one action to try yourself. |
-| **Tests that check your intent** | QA writes the tests from your spec, before the code. Another model reviews the diff. |
-| **Plain language** | Every text is in ASD-STE100 English: short sentences that you read fast and translate without error. |
+| **Your words first** | The idea and the plan are recorded as you said them. Claude adds nothing. |
+| **You write the plan** | You name the stages and their order. Claude reviews the plan in at most 5 short remarks; you decide. |
+| **A talk before each stage** | Claude shows the files, the commands and the tests it will write, and «Done when». You say «go» or change it. |
+| **Details when the stage starts** | Say «ask me when we reach X» — Claude asks at X, not before. |
+| **Proposals only when you ask** | «You can propose the stack» → one table, a reason on each line. No menu. |
+| **Decisions on disk** | `docs/PLAN.md` keeps one line for each decision: what and why. |
+| **Small commits you can try** | Each stage ends with a real run, one commit and one thing to try yourself. |
 
 ## How it works
 
 ```text
-spec → skeleton → plan → slice → slice → slice → slice → tidy → slice → … → v1 done
-                                   fix <bug> — at any time
+idea → plan (yours) → review → [talk → go → build] → [talk → go → build] → … → plan done
+                     fix <bug> · tidy — any time, when you ask
 ```
 
 | Command | What happens | You get |
 |---|---|---|
-| `/solo spec <idea>` | 1–3 rounds of questions | `docs/SPEC.md` — one page |
-| `/solo skeleton` | the thinnest app that runs end to end | code, a smoke test, the gate, `CLAUDE.md` |
-| `/solo plan` | the work is cut into vertical slices | `docs/PLAN.md` — a checklist |
-| `/solo slice` | one slice: build, run it for real, commit | code + one commit |
-| `/solo tidy` | every 4 slices: a review by another model, then cleanup | fixes + one commit |
+| `/solo idea <text>` | Claude records your idea — no questions | `docs/IDEA.md` |
+| `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
+| `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
-| `/solo` | reads the disk and runs the next stage | — |
+| `/solo tidy` | when you ask: a review by another model, then cleanup | fixes + one commit |
+| `/solo` | reads the disk and runs the next step | — |
 
-Every stage ends with the same block, so you always know what to check and what to type next:
+You can also type plain text after `/solo`: with no idea on disk it is the idea; with no plan it is
+the plan; after that it is your answer in the current talk.
+
+### A session, for example
+
+```text
+you:    /solo idea A local tool that shows an existing codebase as a tree of features
+claude: recorded in docs/IDEA.md. Tell the plan: the stages in order.
+you:    1) stack — you can propose  2) init  3) core engine — ask me when we get there
+claude: recorded in docs/PLAN.md. Review: 2 remarks. S01 — my stack proposal: <table>
+you:    ok, fix the stack, go to init
+claude: S01 done. S02 — What I will do: <8 bullets> · Done when: <2 checks>. Say "go".
+you:    go
+claude: Done: S02 built · commit 4be21c0 stage(S02): Initialize the project
+        S03 — tell me how you see the core engine.
+```
+
+The plan in `docs/PLAN.md`:
 
 ```md
-## ✅ solo slice — S05 "Edit an expense"
-
-**What I did**
-- built S05; commit `4be21c0 slice(S05): Edit an expense`
-- roles: QA 6 tests red→green · gate ✓ · review: codex — 3 findings, 1 false
-- self-check: 7/7 pass
-
-**Review before continuing**
-- `git show --stat HEAD`; try it: `npm run dev` → edit an expense, reload the page
-
-**Run next**
-1. `/clear`
-2. then run:
-   /solo slice
+| Id  | Stage                                   | Talk            | Status |
+|-----|-----------------------------------------|-----------------|--------|
+| S01 | Stack choice                            | Claude proposes | done   |
+| S02 | Initialization of the project           | —               | done   |
+| S03 | Core engine: the engine that draws links | ask the owner   | todo   |
 ```
 
 ## Your team
 
-You decide. The agents prepare and check; none of them decides.
+You decide. Without a request, a stage runs with Claude as the developer and the gate. The
+agents join **only when you ask** in words:
 
-| Role | Who | Does | Can change |
+| You say | Who joins | Does | Can change |
 |---|---|---|---|
-| **CTO / Product Owner** | you | what to build, which option, accept the work | everything |
-| **Architect** | `solo-architect` agent | reads the code and the web, gives 1–3 options with costs | nothing |
-| **QA** | `solo-qa` agent | writes acceptance tests **before** the code, from the spec; uses the finished slice like a user | new test files only |
-| **Developer** | the main Claude session | writes code until the QA tests and the gate pass | code — never a locked QA test |
-| **Reviewer** | Codex CLI (another model), or `solo-reviewer` | reads the diff against the spec | nothing |
-| **Quality gate** | git's pre-commit hook + a guard hook | blocks a red commit; asks you before any bypass | — |
-
-The roles join a slice by its risk, so a small slice stays fast:
-
-| Slice | Architect | QA tests first | Review | QA run | Your acceptance |
-|---|---|---|---|---|---|
-| `S` (≤ 1 h) | — | — | in `tidy` | — | — |
-| `M` (≤ 3 h) | if research is needed | ✓ | ✓ | — | — |
-| 🔴 auth · money · user data · security | ✓ with options | ✓ | ✓ | ✓ | ✓ |
+| «research X», «architect» | `solo-architect` | reads the code and the web; Claude turns it into one recommendation | nothing |
+| «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
+| «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
+| «review this stage», `/solo tidy` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 
 ## The gate
 
@@ -122,7 +116,8 @@ Checks in code, not promises in a prompt. Before **every** commit, git runs `.gi
 3. **`scripts/gate.sh`** — format, lint, types, tests, build — must pass.
 
 A guard hook in Claude Code asks **you** before Claude tries `--no-verify`, skips the gate, edits
-the gate or touches a locked test. `scripts/test-gate.sh` runs 26 end-to-end checks of all this.
+the gate or touches a locked test. `scripts/test-gate.sh` runs 31 end-to-end checks of all this. Claude installs the gate in the
+first code stage; you can remove it from the card.
 
 ## Quick start
 
@@ -144,57 +139,48 @@ mkdir ~/code/my-app && cd ~/code/my-app && claude
 Then, in Claude Code:
 
 ```text
-/solo spec A tool that tracks my monthly expenses
+/solo idea A tool that tracks my monthly expenses
 ```
 
-Follow the handoff at the end of each stage. After `skeleton`, restart Claude Code once, so that
-it loads the guard hook. Forgot where you are? Type `/solo`.
+Then tell the plan, and say «go» at each talk. After the stage that installs the gate, restart
+Claude Code once, so that it loads the guard hook. Forgot where you are? Type `/solo`.
 
 ## Rules of thumb
 
-- **One slice per session.** `/clear` between stages costs nothing: all state is on disk.
-- **Try the result yourself.** Green tests are not the proof; every slice runs the app for real.
-- **Mark risk honestly.** 🔴 buys the architect, QA and your acceptance.
-- **New ideas go to `## Later`**, never into the current slice.
+- **Say «ask me when we reach X»** for a stage that you want to design yourself.
+- **Say «you can propose»** for a stage where you want one recommendation.
+- **Try the result yourself.** Green tests are not the proof; every stage runs the app for real.
+- **New ideas go to `## Later`**, never into the current stage.
 - **Approve a «solo guard» prompt only if you asked for that bypass.**
 - **The skill never pushes.** Pushing is your call.
-- **Write to it in any language.** Solo always writes in ASD-STE100 Simplified Technical English:
-  the docs, commits, questions, handoffs and agent reports.
+- **Talk in any language.** The chat follows you; the files are in ASD-STE100 English.
+- **From solo ≤ 0.5?** `docs/SPEC.md`, `docs/DECISIONS.md` and a checkbox `docs/PLAN.md` still
+  work; `spec` and `slice` are aliases of `idea` and `stage`.
 
-## Settings
-
-In the frontmatter of `docs/PLAN.md`:
-
-```yaml
-tidy_every: 4        # slices between tidy passes
-review_with: codex   # codex | claude | both
-roles: auto          # auto (by risk) | off | full
-```
-
-> **Privacy:** with `codex` or `both`, the diff and your docs go to OpenAI. Use `claude` for code
-> that must stay with one provider.
+> **Privacy:** a Codex review sends the diff and your docs to OpenAI. Say «review with Claude»
+> for code that must stay with one provider.
 
 ## Documentation
 
-- **[User guide](docs/GUIDE.md)** — every stage, the files in your project, settings,
+- **[User guide](docs/GUIDE.md)** — every command, the files in your project, the talk modes,
   troubleshooting, a cheat sheet.
 - **[How Solo decides, step by step](docs/LIFECYCLE.md)** — sessions, state detection, the
-  lifecycle of a project, a slice, a tidy, and who decides what.
+  lifecycle of a project, a stage, a tidy, and who decides what.
 - **[Changelog](CHANGELOG.md)**
 
 ## FAQ
 
 **Does it work for an existing project?**
-It is made for new projects. `/solo skeleton` on existing code adds only `CLAUDE.md`, a smoke test
-and the gate; after that, the slice loop works. For a large, risky change in a product with real
-users, a full spec-driven process fits better — Solo recommends one for such a slice.
+Yes. Tell the idea and the plan as usual; the first stage can be «add `CLAUDE.md`, a smoke test
+and the gate». For a large, risky change in a product with real users, a full spec-driven process
+fits better — Solo says so in one line for such a stage.
 
 **Is it slow?**
-An `S` slice runs with no agents. QA adds about 3 minutes to an `M` or 🔴 slice; a Codex review
-takes 20–40 seconds.
+A stage runs with no agents unless you ask for one. The talk before a stage is one short card. QA
+adds about 3 minutes; a Codex review takes 20–40 seconds.
 
-**Can I turn the roles off?**
-Yes: `roles: off` in `docs/PLAN.md`. The gate stays.
+**Can I skip the talk?**
+Yes: say «go» in the same message, or «build the next stages without a talk».
 
 **Can I edit the docs by hand?**
 Yes, at any time. The next stage reads what is on disk.

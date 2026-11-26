@@ -63,6 +63,17 @@ echo '// later change' >> tests/s02.test.js; git add -A
 ok "$(try commit -qm 'tidy: x')" allowed "stale lock is ignored after its slice commit"
 ok "$("$L" prune | grep -c pruned)" 1 "prune removes the stale lock"
 
+echo "== stage trailer (Solo-Stage)"
+printf '%s\n' "import test from 'node:test'; test('s05', () => {});" > tests/s05.test.js
+"$L" lock S05 tests/s05.test.js >/dev/null
+ok "$(guard "$(bj "$L clear S05")")" ask "guard: clear before the stage commit"
+git add -A
+ok "$(try commit -qm 'stage(S05): x' -m 'Solo-Stage: S05')" allowed "stage commit with the exact locked test"
+ok "$(guard "$(bj "$L clear S05")")" pass "guard: clear after the stage commit"
+echo '// later change' >> tests/s05.test.js; git add -A
+ok "$(try commit -qm 'tidy: y')" allowed "stale stage lock is ignored after its stage commit"
+ok "$("$L" prune | grep -c pruned)" 1 "prune removes the stale stage lock"
+
 echo "== merge commit"
 git checkout -q -b side; echo "$bad" > src/total.js; git commit -q --no-verify -am "side: red"; git checkout -q -
 echo '// main' >> tests/smoke.test.js; git commit -qam "main: change"

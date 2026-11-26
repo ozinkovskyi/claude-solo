@@ -1,10 +1,12 @@
 # Writing — ASD-STE100
 
-Every text that this skill writes uses ASD-STE100 Simplified Technical English. This includes
-the project docs, the commit messages, code comments, the status line, the questions and their
-options, the self-check line, the handoff, the briefs to the role agents and their outputs.
+Every file that this skill writes uses ASD-STE100 Simplified Technical English. This includes
+the project docs, the commit messages, code comments, the briefs to the role agents and their
+outputs, and the review findings.
 
-The user can write in any language. The skill always writes in STE English.
+The chat with the owner is in the owner's language (or the language that the user's settings
+set). Keep the chat short and plain too. The owner's own words in `docs/IDEA.md` and
+`docs/PLAN.md` stay in a quote, in the owner's language.
 
 ## Rules
 
@@ -15,8 +17,8 @@ The user can write in any language. The skill always writes in STE English.
    the simple tenses (present, past, future).
 4. **Simple, approved words.** «use», «start», «stop», «make sure», «find», «show», «tell», «do» —
    not «utilize», «initiate», «ensure», «leverage», «facilitate».
-5. **One word for one meaning**, every time. Do not use synonyms for variety: a «slice» is always
-   a slice, never a «task» or a «story».
+5. **One word for one meaning**, every time. Do not use synonyms for variety: a «stage» is always
+   a stage, never a «task» or a «step».
 6. **No phrasal verbs, idioms, slang or contractions.** «set up» → «prepare» / «install»;
    «find out» → «find»; «go back» → «return»; «don't» → «do not».
 7. **No «-ing» forms as verbs.** «Run the test before starting» → «Run the test before you start».
@@ -36,11 +38,10 @@ The user can write in any language. The skill always writes in STE English.
 
 ## Where it applies
 
-| Output | Note |
+| Output | Language and note |
 |---|---|
-| `docs/SPEC.md`, `docs/PLAN.md`, `docs/DECISIONS.md`, `CLAUDE.md` | headings, ids and frontmatter keep their fixed English form |
-| Commit subjects and bodies | the prefixes (`slice(S05):`, `tidy:`…) stay exact |
-| Code comments | the project's own style rules come first, if it has them |
-| `AskUserQuestion` — the question, the labels, the descriptions | labels name the action: «Use SQLite», «Split the slice» |
-| The status line, the self-check line, the handoff | — |
-| Briefs to the role agents and their outputs; review findings | the agents and the review brief carry the same rules |
+| `docs/IDEA.md`, `docs/PLAN.md`, `CLAUDE.md` | STE English; the owner's quote stays as the owner said it; headings, ids and statuses keep their fixed form |
+| Commit subjects and bodies | STE English; the prefixes (`stage(S05):`, `tidy:`, `fix:`) stay exact |
+| Code comments | STE English; the project's own style rules come first, if it has them |
+| Briefs to the role agents and their outputs; review findings | STE English; the agents and the review brief carry the same rules |
+| The chat: the card, the proposal, the review remarks, the end block | the owner's language; paths, commands and ids stay exact |

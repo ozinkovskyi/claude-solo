@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The QA guard of one slice. State lives in .git/solo-qa/<Sxx>/ (not tracked).
+# The QA guard of one stage. State lives in .git/solo-qa/<Sxx>/ (not tracked).
 #
 #   qa-lock.sh snapshot <Sxx>          before QA runs: checksums of every changed or untracked file
 #   qa-lock.sh changed <Sxx>           after QA runs: the paths that QA created, changed or deleted
@@ -7,8 +7,8 @@
 #   qa-lock.sh check <Sxx>             exit 0 = the working copies match the lock, 1 = changed or missing
 #   qa-lock.sh restore <Sxx>           put the locked versions back
 #   qa-lock.sh list <Sxx>              print the locked paths
-#   qa-lock.sh clear <Sxx>             remove the slice's state (after the slice commit, or to abandon it)
-#   qa-lock.sh prune                   remove every lock whose `Solo-Slice: <id>` commit exists (stale)
+#   qa-lock.sh clear <Sxx>             remove the stage's state (after the stage commit, or to abandon it)
+#   qa-lock.sh prune                   remove every lock whose `Solo-Stage: <id>` (or `Solo-Slice: <id>`) commit exists (stale)
 #
 # The project's .githooks/pre-commit checks every lock against the staged files.
 set -euo pipefail
@@ -21,7 +21,7 @@ fi
 if [ "$cmd" = prune ]; then
   id=S00
 elif ! [[ "$id" =~ ^[SC][0-9]{2,3}[a-z]?$ ]]; then
-  echo "qa-lock: not a slice id: '$id' (expected S05, S05a or C01)" >&2
+  echo "qa-lock: not a stage id: '$id' (expected S05, S05a or C01)" >&2
   exit 2
 fi
 cd "$(git rev-parse --show-toplevel)"
@@ -105,9 +105,9 @@ case "$cmd" in
     for d in "$store"/*/; do
       [ -d "$d" ] || continue
       sid="$(basename "$d")"
-      if [ -n "$(git log -1 --format=%H --grep="^Solo-Slice: $sid\$")" ]; then
+      if [ -n "$(git log -1 -E --format=%H --grep="^Solo-(Stage|Slice): $sid\$")" ]; then
         rm -rf "$d"
-        echo "qa-lock: pruned the stale lock of $sid (its slice commit exists)"
+        echo "qa-lock: pruned the stale lock of $sid (its stage commit exists)"
       fi
     done
     ;;

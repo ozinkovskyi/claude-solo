@@ -1,7 +1,7 @@
 # <Project name>
 
 <One sentence: what it is and for whom.>
-Spec: `docs/SPEC.md` · Plan: `docs/PLAN.md` · Decisions: `docs/DECISIONS.md`
+Idea: `docs/IDEA.md` · Plan and decisions: `docs/PLAN.md`
 
 ## Commands
 
@@ -26,8 +26,9 @@ Spec: `docs/SPEC.md` · Plan: `docs/PLAN.md` · Decisions: `docs/DECISIONS.md`
 
 ## Workflow
 
-Solo loop: bare `/solo` picks the next stage. One slice per session, `/clear` between stages.
-Commit per slice: `slice(Sxx): <title>` with trailer `Solo-Slice: Sxx`. New ideas go to
-`docs/PLAN.md` → Later, not into the current slice. Write docs, commit messages and code
-comments in ASD-STE100 Simplified Technical English. Never edit a test locked by QA
-(`.git/solo-qa/`); never bypass the pre-commit hook without the user's OK.
+Solo loop: the owner designs and writes the plan; bare `/solo` picks the next stage. Before each
+stage, show «What I will do» and wait for «go» — no option menus. Commit per stage:
+`stage(Sxx): <title>` with trailer `Solo-Stage: Sxx`. New ideas go to `docs/PLAN.md` → Later, not
+into the current stage. Write docs, commit messages and code comments in ASD-STE100 Simplified
+Technical English. Never edit a test locked by QA (`.git/solo-qa/`); never bypass the pre-commit
+hook without the owner's OK.

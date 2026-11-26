@@ -1,31 +1,35 @@
----
-tidy_every: 4        # slices between tidy passes
-review_with: codex   # reviewer: codex | claude | both
-roles: auto          # auto (by risk) | off | full
----
-# Plan
+# <Project name> — plan
 
-> Vertical slices. `[ ]` open · `[~]` in progress · `[x]` done.
-> Size: S ≤ 1 h, M ≤ 3 h — bigger means split before you start.
-> 🔴 = auth / money / user-data loss / security → test-first.
-> Roles (auto): S → dev + gate · M → + QA tests first + review · 🔴 → + architect options, QA run, your acceptance.
+The owner's plan. The owner gives the details of each stage when it starts.
 
-## v1
+> <the owner's words, verbatim, in the owner's language>
 
-- [ ] **S01** <user-visible outcome> · S
-  - Done when: <a check a person can see by running the app>
-  - Covers: O1
-- [ ] **S02** <…> · M · 🔴
-  - Done when: <…>
-  - Covers: O1, O2
-- [ ] **S03** <…> · S · after S01
-  - Done when: <…>
-  - Covers: O3
+| Id | Stage | Talk | Status |
+|---|---|---|---|
+| S01 | <the owner's title> | Claude proposes | todo |
+| S02 | <the owner's title> | — | todo |
+| S03 | <the owner's title> | ask the owner | todo |
 
-## Chores
+Talk: `ask the owner` — get the details first · `Claude proposes` — one proposal · `—` — Claude
+shows «What I will do». Status: `todo` · `talk` · `building` · `done`.
 
-<!-- Technical tasks that are not user-visible. Only when needed. Ids C01… -->
+## Review
+
+<!-- Claude's remarks on the plan, at most 5. The owner decides. -->
+
+## Stages
+
+<!-- One section for each stage that has details, a Done when or a result. -->
+### S01 — <title>
+
+- Details: <the owner's words for this stage>
+- Done when: <a check a person can see when they run it>
+- Result: <what was built> — `<short-sha>`
+
+## Decisions
+
+<!-- One line for each choice that is hard to reverse: **Sxx** — decision — why. -->
 
 ## Later
 
-<!-- Out of v1: ideas that came up while building. One line each. -->
+<!-- Ideas that came up during the work. One line each. -->

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # solo pre-commit — git runs it before EVERY commit in this repo (by Claude or by you), whatever
 # the form of the command; .githooks/pre-merge-commit runs it before merge commits. Installed by
-# /solo skeleton as .githooks/pre-commit, with `git config core.hooksPath .githooks`.
-#   1. The QA tests locked for a slice must be committed exactly as QA wrote them — checked in the
+# the first code stage of /solo as .githooks/pre-commit, with `git config core.hooksPath .githooks`.
+#   1. The QA tests locked for a stage must be committed exactly as QA wrote them — checked in the
 #      index (the tree git is about to commit), as regular files. Always checked, even when the
-#      gate is skipped. A lock whose `Solo-Slice: <id>` commit exists is stale and ignored.
+#      gate is skipped. A lock whose `Solo-Stage: <id>` (or `Solo-Slice: <id>`) commit exists is stale and ignored.
 #   2. The working tree must equal the commit (no unstaged changes, no untracked files): the gate
 #      can only vouch for the tree it runs on.
 #   3. scripts/gate.sh must pass.
@@ -21,8 +21,8 @@ bad=""
 for d in "$gitdir"/solo-qa/*/; do
   [ -f "${d}files.sha" ] || continue
   id="$(basename "$d")"
-  if [ -n "$(git log -1 --format=%H --grep="^Solo-Slice: $id\$" 2>/dev/null)" ]; then
-    echo "solo gate: the QA lock of $id is stale (its slice commit exists) — ignored. Clean up: qa-lock.sh prune" >&2
+  if [ -n "$(git log -1 -E --format=%H --grep="^Solo-(Stage|Slice): $id\$" 2>/dev/null)" ]; then
+    echo "solo gate: the QA lock of $id is stale (its stage commit exists) — ignored. Clean up: qa-lock.sh prune" >&2
     continue
   fi
   while IFS= read -r line; do

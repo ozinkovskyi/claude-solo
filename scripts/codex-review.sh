@@ -2,7 +2,7 @@
 # Cross-model review with Codex CLI, read-only. Run it from inside the project repo.
 #
 #   codex-review.sh --base <rev>  [--focus "<text>"]   review the commits <rev>..HEAD (tidy)
-#   codex-review.sh --uncommitted [--focus "<text>"]   review the uncommitted changes (one slice)
+#   codex-review.sh --uncommitted [--focus "<text>"]   review the uncommitted changes (one stage)
 #   add --print-brief to print the brief only (for the Claude reviewer) and run nothing
 #
 # Prints the findings to stdout.
@@ -28,7 +28,7 @@ if [ "$mode" = base ]; then
     || { echo "codex-review: unknown revision" >&2; exit 2; }
   scope="Range: the commits $base..HEAD. Run \`git log --oneline $base..HEAD\` and \`git diff $base..HEAD\`."
 else
-  scope="Range: the uncommitted changes of one slice. Run \`git status --short\` and \`git diff HEAD\`, and read every untracked file that \`git status\` lists."
+  scope="Range: the uncommitted changes of one stage. Run \`git status --short\` and \`git diff HEAD\`, and read every untracked file that \`git status\` lists."
 fi
 
 brief() {

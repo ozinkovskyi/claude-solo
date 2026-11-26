@@ -13,14 +13,14 @@ code is easy to change and easy to test. They are not a reason to add layers.
 
 ## Rules
 
-1. Apply SOLID to the code that the slice writes or changes. Do not refactor other code in the
-   slice. A design problem in other code goes to `## Chores` in `docs/PLAN.md`.
+1. Apply SOLID to the code that the stage writes or changes. Do not refactor other code in the
+   stage. A design problem in other code goes to `## Later` in `docs/PLAN.md`.
 2. Add an abstraction when a second case exists or a test needs a fake. Do not add one for a
    future that the plan does not have.
 3. Always put these behind a small interface, so that tests are deterministic: external services
    (payments, email, LLM APIs), the clock, random values, and the file system when logic depends
    on it.
-4. When SOLID and «simple» disagree for v1, choose simple. Write a `docs/DECISIONS.md` line with
+4. When SOLID and «simple» disagree for v1, choose simple. Write a `## Decisions` line in `docs/PLAN.md` with
    a «revisit if» trigger.
 5. A review finding about SOLID names the concrete cost: the change or the test that is difficult
    now. A finding without a cost is a style nit — drop it.

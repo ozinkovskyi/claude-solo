@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.6.0 — 2026-11-26 · The owner designs, Claude builds
+
+**Breaking:** the workflow is now led by the owner. The interview, the option menus and the
+generated plan are gone.
+
+- New flow: `idea → plan (the owner's) → review → [talk → go → build] → …`.
+- `/solo idea` records the owner's words in `docs/IDEA.md` — no questions, nothing added.
+- `/solo plan` records the owner's stages in `docs/PLAN.md` (a table: id, stage, talk mode,
+  status), reviews them in at most 5 short remarks, and starts the talk of the first stage.
+- `/solo stage` replaces `slice`: before each stage, Claude asks for the details
+  (`ask the owner`), makes one proposal (`Claude proposes`), or shows «What I will do» and
+  «Done when» (`—`). It builds only after the owner says «go». Commit `stage(Sxx): <title>`,
+  trailer `Solo-Stage: Sxx`.
+- `references/talk.md` replaces `ask-style.md`: never `AskUserQuestion`, never a menu; ask only
+  when blocked, in one plain line.
+- The skeleton is no longer a command: the initialization is a stage of the owner's plan. Its
+  card includes the tooling, a smoke test, `CLAUDE.md` and the gate (`references/gate.md`).
+- Roles run only when the owner asks («QA on this stage», «review it», «research X»). `/solo tidy`
+  runs only when the owner asks; the end block offers it after 4 stages.
+- Decisions live in `## Decisions` of `docs/PLAN.md`. No `docs/SPEC.md` or `docs/DECISIONS.md`
+  for new projects.
+- The chat is in the owner's language; files stay in ASD-STE100.
+- The gate accepts `Solo-Stage` and `Solo-Slice` trailers; `scripts/test-gate.sh` has 31 checks.
+- Compatibility: `spec` and `slice` are aliases; `docs/SPEC.md`, `docs/DECISIONS.md` and a
+  checkbox `docs/PLAN.md` from solo ≤ 0.5 still work.
+- Removed: `references/spec.md`, `skeleton.md`, `slice.md`, `ask-style.md`; `templates/SPEC.md`,
+  `DECISIONS.md`; the PLAN frontmatter (`tidy_every`, `review_with`, `roles`); slice sizes and
+  risk marks.
+
 ## 0.5.0 — 2026-11-26 · Open source
 
 - Open source under the MIT License.
