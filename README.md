@@ -64,7 +64,7 @@ idea → plan (yours) → review → [talk → go → build] → [talk → go �
 | `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
-| `/solo tidy` | when you ask: a review by another model, then cleanup | fixes + one commit |
+| `/solo tidy` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
 | `/solo` | reads the disk and runs the next step | — |
 
 You can also type plain text after `/solo`: with no idea on disk it is the idea; with no plan it is

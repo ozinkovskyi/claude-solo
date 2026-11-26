@@ -23,14 +23,16 @@ stage. The owner designs; Claude builds what the owner accepted.
    - **`Claude proposes`** → one recommendation as a table: each line has the choice and the
      reason (`talk.md`). One line on what stays open for a later stage. Stop. When the owner
      accepts: record it in `## Decisions`. A stage that is only a decision (for example the stack)
-     is now `done` — go to step 8.
+     is now `done` — go to step 8. A stage that also builds code → show the card next, and wait
+     for «go» (unless the owner said «go» with the acceptance).
    - **`—`** → the card. Stop.
 
    **The card** — in the owner's language:
    - «What I will do»: 4–10 concrete bullets — the files and folders, the commands, the tests.
      Small details with a sane default are decided here; the owner can change them.
    - «Done when»: 1–3 checks a person can see when they run it.
-   - A stage larger than about 3 hours → say so, and show the split into commits in the card.
+   - A stage larger than about 3 hours → say so, and show in the card a split into two stages
+     (`Sxxa`, `Sxxb`). The owner decides; on «go», change the table and build the first part.
    - The last line: «Say "go", or tell me what to change.»
 
    Do not wait when the owner already said «go» for this stage, or said «build the next stages
@@ -47,7 +49,9 @@ stage. The owner designs; Claude builds what the owner accepted.
    - No new dependency without a reason; a notable one gets a line in `## Decisions`. New ideas go
      to `## Later` in `docs/PLAN.md`, not into this stage.
    - The owner asked for a role («QA on this stage», «review it», «research X») → `roles.md`.
-5. **The first code stage** (the repo has no app code yet). Its card includes, unless the owner
+5. **No gate yet.** A project from solo ≤ 0.5, or one where the owner removed the gate, has no
+   `scripts/gate.sh`: add «install the gate (`gate.md`)» to the card once; the owner can remove it.
+   **The first code stage** (the repo has no app code yet). Its card includes, unless the owner
    removes them: the project structure (the official generator, non-interactive, when one exists),
    a formatter and a linter, a test runner, one smoke test of the thinnest path, `.gitignore`
    (`.env` ignored), `CLAUDE.md` from `../templates/CLAUDE.md` with the commands that worked, and
@@ -68,8 +72,9 @@ stage. The owner designs; Claude builds what the owner accepted.
    - `docs/IDEA.md`: only when reality contradicted it — a small edit; say it in the end block.
 8. **Commit** — one commit with the code and the docs. Subject `stage(Sxx): <title>`, a body of
    1–3 lines, trailer `Solo-Stage: Sxx`. The first commit of the project also holds
-   `docs/IDEA.md` and `docs/PLAN.md`. A decision-only stage commits only `docs/PLAN.md`. When the
-   pre-commit hook blocks, fix the cause — never bypass it.
+   `docs/IDEA.md` and `docs/PLAN.md`. A decision-only stage commits only the docs; when the next
+   stage starts at once, its commit can hold them instead. When the pre-commit hook blocks, fix
+   the cause — never bypass it.
 9. **Self-check (5)**: (1) the gate or the commands are green — the output is in hand (a
    decision-only stage: n/a); (2) every `Done when` was checked by a real run — evidence in hand;
    (3) the stage is `done` in `docs/PLAN.md`; (4) the commit exists with the `Solo-Stage` trailer;

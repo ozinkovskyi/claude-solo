@@ -25,7 +25,7 @@ idea → plan (the owner's) → review → [talk → go → build] → [talk →
 | `/solo plan <stages>` | record the owner's stages, review them in short remarks, start the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage [Sxx]` | the talk before the stage; on «go» build it, run it for real, commit | code, `docs/PLAN.md` |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | code |
-| `/solo tidy` | only when the owner asks: a review by another model, fix, sync docs | code, docs |
+| `/solo tidy` | only when the owner asks: a review by Codex (another model) or the `solo-reviewer` agent, fix, sync docs | code, docs |
 | `/solo` | detect the next step from disk and run it | — |
 
 Aliases from solo ≤ 0.5: `spec` → `idea`, `slice` → `stage`. `skeleton` → tell the owner in one
@@ -72,8 +72,9 @@ Check in order; the first match wins.
 5. Every stage is `done` → tell the owner «The plan is done» and ask for the next stages in one
    plain line. Their answer goes to `plan` (append mode).
 
-A `docs/PLAN.md` from solo ≤ 0.5 (slices with checkboxes) works too: each slice is a stage,
-`[ ]` = `todo`, `[~]` = `building`, `[x]` = `done`.
+A `docs/PLAN.md` from solo ≤ 0.5 (slices with checkboxes) works too: each slice is a stage with
+the talk mode `—`, `[ ]` = `todo`, `[~]` = `building`, `[x]` = `done`. Its `## Chores` section
+counts as `## Later`.
 
 ## Principles (every command)
 

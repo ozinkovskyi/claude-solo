@@ -4,153 +4,103 @@
 
 This page uses [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English.
 
-## 1. In one session
+## 1. One command, one reply
 
-- One session does one stage. In the build loop, one session does one slice.
-- Each stage does these steps:
-  1. It reads the files on the disk.
-  2. It does the work and asks you a small number of questions. The recommended option is first.
-  3. It makes one commit.
-  4. It prints `self-check: N/N` and then the handoff. The handoff is always last.
-- After the handoff, type `/clear`. Then type the command from the handoff.
-- Exception: a slice that stays red after 3 attempts stops. Do not type `/clear`. Tell Claude
-  what to do in the same session.
+- Each command reads the files on the disk first. The chat holds no state.
+- It does its work. It asks a question only when the work cannot continue, in one plain line.
+- It reads again what it wrote and prints `Self-check: N/N`. It never hides a failure.
+- It prints the end block. Then, in the same reply, it shows the talk of the next stage.
+- One run of `stage` builds one stage. `/clear`, a restart or a new day loses nothing.
 
-## 2. Across sessions
+The state is in `docs/IDEA.md`, `docs/PLAN.md`, `CLAUDE.md`, the git history and `.git/solo-qa/`.
+The `Status` column of `docs/PLAN.md` shows where each stage is: `todo` → `talk` → `building` →
+`done`. You can edit the docs at any time: the next command reads the new text. Use one session
+for one project: two sessions can select the same stage.
 
-- The skill keeps no state in the chat. All the state is on the disk: `docs/SPEC.md`,
-  `docs/PLAN.md`, `docs/DECISIONS.md`, `CLAUDE.md`, the git history and `.git/solo-qa/`.
-- Because of this, `/clear`, a restart or a new day loses nothing. Type `/solo`. It reads the
-  disk and runs the next stage.
-- A slice that stopped before its end has the mark `[~]`. `/solo` continues it. If the QA tests
-  are already locked, it continues after the QA step.
-- A slice whose commit did not occur (the row is `[x]` only in the working tree) also continues,
-  at the commit step.
+## 2. How `/solo` selects the next step
 
-## 3. Nuances
+`/solo`, `/solo next`, `/solo continue` and `/solo go` do these checks in this sequence. The first
+true check gives the step.
 
-- **After `skeleton`, restart Claude Code once** (`/exit`, then `claude`). The restart loads the
-  guard hook. The git hook works immediately.
-- **Use one session for one project at a time.** Two sessions read the same state and can select
-  the same slice.
-- You can run any stage by its name: `/solo slice S07`, `/solo tidy`.
-- You can edit the docs at any time. The next stage reads the new text.
-- Do not change the commit prefixes: `spec:`, `skeleton:`, `plan:`, `slice(Sxx):`, `tidy:`,
-  `fix:`. `/solo` uses them to find the next stage.
-- The skill does not push. You push.
-- When Claude Code asks «solo guard: …», Claude wants to bypass the gate. Approve only what you
-  asked for.
-- For your own partial commits (`git add -p`), use `git commit --no-verify`.
-- After a fresh clone, the git setting `core.hooksPath` is not there, so the gate is off. The next
-  `/solo slice` finds this and offers a repair.
-- With `review_with: codex`, the diff and the docs go to OpenAI. For private code, set
-  `review_with: claude` in `docs/PLAN.md`.
-- Use auto mode (`Shift+Tab`). Then a slice does not stop for permission prompts.
-- You can write to the skill in any language. The skill always writes in ASD-STE100 English.
+1. `docs/IDEA.md` does not exist (and no `docs/SPEC.md` from solo ≤ 0.5) → `idea`.
+2. `docs/PLAN.md` does not exist → `plan`.
+3. A stage has the status `talk` or `building` → `stage` (it continues that stage).
+4. A stage has the status `todo` → `stage` (the first such stage).
+5. Each stage is `done` → Claude says «The plan is done» and asks for the next stages. Your answer
+   goes to `plan`, which adds them.
 
-## 4. How `/solo` selects the next stage
+Text without a command name follows the same logic. No idea yet → the text is the idea. No plan
+yet → the text is the plan. Otherwise, the text is your answer in the current talk. A plan from
+solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x]` = `done`.
 
-The skill does these checks in this sequence. The first true check gives the stage.
+## 3. The life of a project
 
-1. `docs/SPEC.md` is missing → `spec`.
-2. No commit subject starts with `skeleton:` → `skeleton`.
-3. `docs/PLAN.md` is missing → `plan`.
-4. A slice is `[~]`, or is `[x]` only in the working tree → `slice` (it continues that slice).
-5. The tidy counter is equal to or more than `tidy_every` (default 4) → `tidy`.
-   - The counter is the number of `slice(` commits after the last `tidy:` commit.
-   - Before the first tidy, the counter starts at the first `plan:` commit.
-6. An open `[ ]` slice is in the plan → `slice`.
-7. No open slice is in the plan:
-   - A slice commit is after the last tidy → `tidy` (the milestone tidy).
-   - Otherwise, the version is done → the skill recommends `/solo plan` for the next version.
+1. **`idea`** — You tell the idea. Claude records your words in `docs/IDEA.md` and asks nothing.
+2. **`plan`** — You tell the stages. Claude records them in `docs/PLAN.md` and writes at most 5
+   remarks. You accept a remark, or you ignore it. The talk of the first stage starts at once.
+3. **`stage`** — one stage in each run (section 4). The first code stage prepares the project and
+   the gate. The idea and the plan go into the commit of the first stage.
+4. **The plan is done** — Claude asks for the next stages. `plan` adds them with the next ids.
+5. **`fix <bug>`** and **`tidy`** — at any time, when you ask. Then the loop continues.
 
-## 5. The lifecycle of a project
+## 4. The life of a stage
 
-1. **`spec`** — Claude asks 1–3 rounds of questions and writes `docs/SPEC.md` (one page). You
-   reject the wrong assumptions.
-2. **`skeleton`** — You confirm the stack. If the spec does not give a stack, the architect gives
-   options. Claude builds the smallest app that runs end to end, a smoke test and the gate.
-3. **`plan`** — Claude writes slices `S01…`. Each slice has a size (`S` ≤ 1 h, `M` ≤ 3 h),
-   «Done when» checks, and the 🔴 mark when it touches auth, money, user data or security. You
-   accept or change the plan.
-4. **`slice`** — one slice in each session (section 6).
-5. **`tidy`** — after each 4 slices and at the end of the version (section 7).
-6. **«v1 done»** — You use the product for real. Then `/solo plan` starts `## v2`.
-7. **`fix <bug>`** — at any time. Then the loop continues.
+1. **Prepare.** Changes from outside this stage → Claude shows `git status --short` and asks:
+   include them, or commit them first as WIP. Claude never discards your changes.
+2. **Select.** The stage that you named, else a stage in `talk` or `building`, else the first
+   `todo` stage.
+3. **Talk.** The status becomes `talk`. By the `Talk` mode, Claude asks for the details, shows one
+   proposal, or shows the card. Then it stops.
+4. **Go.** You say «go», and the status becomes `building`. Any other answer changes the card, and
+   Claude waits again.
+5. **Build.** Claude writes the code and the tests by `CLAUDE.md` and SOLID at solo scale. A role
+   runs only when you asked for it.
+6. **Verify.** The gate (or the `CLAUDE.md` commands) is green, and an active QA lock passes
+   `qa-lock.sh check`. Claude also starts the app and checks each «Done when» item.
+7. **Stop when red.** After 3 honest attempts that fail, Claude tells you what fails and what it
+   tried. It waits for you in the same session.
+8. **Record.** The status becomes `done`, with a `Result` line. A choice that is hard to reverse
+   goes into `## Decisions`.
+9. **Commit.** `stage(Sxx): <title>` with the trailer `Solo-Stage: Sxx`. When the gate is
+   installed, git first checks the locked QA tests, the working tree and `scripts/gate.sh`.
+10. **End.** The self-check and the end block. Then the talk of the next stage starts.
 
-## 6. The lifecycle of one slice
+A decision-only stage (for example, the stack) ends after the talk. You accept the proposal.
+Claude records it in `## Decisions` and commits only `docs/PLAN.md`.
 
-1. **Select.** Claude takes, in this sequence: the slice that you named, a slice to continue, or
-   the first open slice whose `after` slices are done. If all open slices wait for other slices,
-   Claude asks you.
-2. **Select the roles.** The `roles` setting in `docs/PLAN.md` is `auto`, `off` or `full`. With
-   `auto`, the size and the 🔴 mark decide:
+**Resume.** A stage in `talk` → Claude shows the talk again, briefly, and waits. A stage in
+`building` → Claude reads `git status` and the diff and says where it resumes. It continues at
+the build, or at the verify step when the code looks complete.
 
-   | Slice | Architect | QA tests first | Review | QA run | Your acceptance |
-   |---|---|---|---|---|---|
-   | `S` | — | — | in `tidy` | — | — |
-   | `M` | only if research is necessary | ✓ | ✓ | — | — |
-   | 🔴 | ✓ with options | ✓ | ✓ | ✓ | ✓ |
+## 5. The life of a tidy
 
-3. **Plan.**
-   - `S` without 🔴: Claude writes a short plan and starts. It asks no question.
-   - `M`: Claude writes a plan with the interface for the tests, and asks one question: go,
-     change, or split.
-   - 🔴: The architect gives 1–3 options. You select one.
-   - A slice that is larger than `M`: Claude splits it and builds only the first part.
-4. **Mark** the slice `[~]`.
-5. **QA tests** (`M` and 🔴).
-   1. Claude makes a snapshot of the changed files.
-   2. QA writes the tests from the spec, before the code exists.
-   3. Claude makes sure that QA changed only test files, and that each test fails for the
-      correct reason.
-   4. Claude asks you the «PO decisions» that QA found.
-   5. Claude locks the tests.
-6. **Build.** Claude writes the code until the tests and the gate pass. Claude designs the code
-   by the SOLID principles, at solo scale: one responsibility for each module, and external
-   services behind small interfaces. Claude cannot change a locked test. If a test looks wrong, Claude asks you: send it back to QA, keep it, or remove it.
-7. **Verify.** `scripts/gate.sh` must pass. Claude also starts the app and checks each «Done when»
-   item. After 3 failed attempts, Claude stops and asks you.
-8. **Review and QA run.** `M` gets the review. 🔴 gets the review and the QA run, at the same time.
-   - Claude verifies each finding and removes the false ones.
-   - You select the findings to fix now.
-   - Claude writes the other high and medium findings in `## Chores`.
-9. **Acceptance** (🔴). You see the evidence. You accept the slice, or you tell Claude what is wrong.
-10. **Record.** The row becomes `[x]`. Decisions that are difficult to change go into
-    `docs/DECISIONS.md`.
-11. **Commit.** Git does the checks in section 8. Then Claude removes the lock.
-12. **Handoff.** Claude counts the slices after the last tidy. If the count is `tidy_every` or
-    more, the handoff gives `/solo tidy`. If not, it gives the next slice.
+1. You ask for it. After 4 stages, the end block offers it in one line. Claude never starts it alone.
+2. No stage commit after the last `tidy:` commit → Claude says so and stops.
+3. The range is the commits after the newest `tidy:` commit, or after the first commit.
+4. Codex (or `solo-reviewer`) reads the range and gives at most 10 findings.
+5. Claude verifies each finding. It drops the false findings and names them.
+6. You select the findings to fix. Claude fixes them and runs the gate.
+7. Claude makes sure that the `CLAUDE.md` commands work, that `docs/IDEA.md` is true, and that each
+   status in `docs/PLAN.md` is true.
+8. Claude makes a `tidy:` commit. When nothing changed, the commit is empty: it marks the review.
 
-## 7. The lifecycle of `tidy`
+## 6. Who decides
 
-1. The range is all the commits after the last `tidy:` commit. Before the first tidy, it starts at
-   the first `plan:` commit.
-2. Codex (or the Claude reviewer) reads the range and gives a maximum of 10 findings.
-3. Claude verifies each finding. You select the findings to fix.
-4. Claude fixes them. Claude makes sure that the `CLAUDE.md` commands work and that the spec is
-   still correct.
-5. Claude makes a `tidy:` commit. This commit is the mark for the tidy counter, so it is an empty
-   commit if nothing changed.
-
-## 8. What git checks before each commit
-
-1. **Locked QA tests.** Each test must be in the commit, exactly as QA wrote it, as a regular file.
-   This check always runs.
-2. **The working tree.** It must be equal to the commit: no unstaged changes and no untracked files.
-3. **The gate.** `scripts/gate.sh` must pass.
-
-`SOLO_GATE_SKIP=1` skips checks 2 and 3 for one commit. The guard asks you before Claude uses it.
-
-## 9. Who decides
-
-| You decide | The skill decides, and tells you |
+| You decide | Claude decides, and tells you |
 |---|---|
-| What to build, and what to remove from v1 | The next stage |
-| The stack | The roles for each slice |
-| The plan: the sequence, the cuts, the splits | To start an `S` slice without a question |
-| The option for an `M` or 🔴 slice | To split a slice that is larger than `M` |
-| The PO decisions that QA finds | To stop after 3 failed attempts |
-| The findings to fix now | To remove false findings (it names them) |
-| The acceptance of a 🔴 slice | To put unfixed findings in `## Chores` and new ideas in `## Later` |
-| Each bypass of the gate | When `tidy` is necessary |
+| The idea, the stages, their order and their titles | The id and the `Talk` mode of each stage, from your words |
+| The details of each stage, when it starts | Small details with an obvious default, in the card |
+| «go», or a change to the card | The next step, from the disk |
+| To accept or to change a proposal, for example the stack | To stop after 3 failed attempts |
+| Which remarks on the plan to accept | To drop false findings (it names them) |
+| When a role, a code review or a tidy runs | To put new ideas and unfixed high or medium findings in `## Later` |
+| Which findings to fix | To recommend SDD for a risky stage, in one line |
+| Each bypass of the gate, and the gate in the first code stage | — |
+
+## 7. Notes
+
+- Restart Claude Code once after the gate install: the restart loads the guard hook.
+- When Claude Code asks «solo guard: …», approve only what you asked for.
+- After a fresh clone, run `git config core.hooksPath .githooks`. Without it, the gate is off.
+- The skill does not push. You push.
+- Write or dictate in your language. The chat is in your language; the files are in ASD-STE100 English.
