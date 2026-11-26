@@ -1,0 +1,32 @@
+# Changelog
+
+## 0.3.0 — 2026-11-26 · The gate moves into git
+
+Two cross-model reviews of the skill itself (Codex CLI) found 20 issues; all were fixed.
+
+- **Git pre-commit hook** (`.githooks/pre-commit` + `pre-merge-commit`) runs the gate before every
+  commit, whatever the command form. It checks the locked QA tests against the staged files, and
+  it refuses a commit whose working tree differs from it.
+- **Guard hook** (`solo-guard.sh`) asks the user before any bypass: `--no-verify`, `SOLO_GATE_SKIP`,
+  a hooks-path change, an edit of the gate or of a locked test, a re-lock or an early clear.
+- `qa-lock.sh`: slice-id validation, an exact file snapshot (`snapshot` / `changed`), `prune` for
+  stale locks, no symlinks.
+- Protocol fixes: an interrupted slice commit resumes; `tidy` falls back to the first `plan:` commit;
+  blocked `after` dependencies are reported; a fresh clone gets a hooks-path repair.
+- `scripts/test-gate.sh`: 26 end-to-end checks.
+
+## 0.2.0 — 2026-11-26 · The team
+
+- Role agents: `solo-architect`, `solo-qa` (tests first, then a live run), `solo-reviewer`.
+- Roles join a slice by risk (`roles: auto | off | full`): `S` → none, `M` → QA + review,
+  🔴 → all roles + the user's acceptance.
+- QA tests are locked (`qa-lock.sh`); the QA brief carries hard limits.
+- Per-slice Codex review on uncommitted changes (`codex-review.sh --uncommitted`).
+
+## 0.1.0 — 2026-11-25 · The loop
+
+- `spec → skeleton → plan → slice → tidy`, plus `fix`; bare `/solo` detects the next stage from
+  the disk and git.
+- SDD-style handoff block, gates, explanatory questions, structural self-check, one commit per
+  stage.
+- Cross-model review with Codex CLI in `tidy` (read-only sandbox), with a Claude fallback.
