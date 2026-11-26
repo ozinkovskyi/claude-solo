@@ -55,7 +55,8 @@ the work. Agents prepare and check, never decide. Full rules: `references/roles.
 3. Any other text → if `docs/SPEC.md` does not exist, treat the text as the raw idea and run
    `spec`; otherwise print the command table above and stop.
 
-Always Read `references/ste.md` before the first text of a run, `references/handoff.md` before
+Always Read `references/ste.md` before the first text of a run, `references/solid.md` before
+you write or design code (`skeleton`, `slice`, `fix`), `references/handoff.md` before
 finishing a stage, `references/ask-style.md` before the first `AskUserQuestion` of a run, and `references/roles.md` before a `slice` or before you
 dispatch any role. Scripts are in `scripts/` of this skill's base directory: call them by
 absolute path from the project root. At the start of `slice`, `tidy` and `fix`, run
@@ -104,6 +105,9 @@ Status line: `solo · v1: 4/9 slices done · tidy in 2 · next: slice S05 "Edit 
 - **Write only what someone reads again.** One-page spec, one checklist, one-line decisions. No
   Arc42, C4, ADR files, OpenAPI or task graphs.
 - **Small steps.** A slice is at most ~3 hours of work. Bigger → split it before you start.
+- **Design: SOLID, at solo scale** (`references/solid.md`). One responsibility for each module;
+  external services, the clock and random values behind small interfaces; no abstraction without
+  a second case or a test need; no refactor of code outside the slice.
 - **Few, explanatory questions** per `references/ask-style.md`. What you can infer becomes an
   assumption the user can veto in one batch, not a question.
 - **Every stage ends** with a structural self-check (`self-check: N/N pass`, re-read from disk,
@@ -127,7 +131,7 @@ slice in `docs/PLAN.md` with a link to `docs/features/<slug>/`.
 
 ## Files
 
-- `references/` — `ste.md`, `handoff.md`, `ask-style.md`, `roles.md`, `review-brief.md`, `spec.md`,
+- `references/` — `ste.md`, `solid.md`, `handoff.md`, `ask-style.md`, `roles.md`, `review-brief.md`, `spec.md`,
   `skeleton.md`, `plan.md`, `slice.md`, `tidy.md`, `fix.md`
 - `agents/` — `solo-architect.md`, `solo-qa.md`, `solo-reviewer.md` (the source; installed into
   `~/.claude/agents/` by `scripts/install-agents.sh`)

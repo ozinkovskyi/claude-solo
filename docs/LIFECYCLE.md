@@ -106,8 +106,9 @@ The skill does these checks in this sequence. The first true check gives the sta
       correct reason.
    4. Claude asks you the «PO decisions» that QA found.
    5. Claude locks the tests.
-6. **Build.** Claude writes the code until the tests and the gate pass. Claude cannot change a
-   locked test. If a test looks wrong, Claude asks you: send it back to QA, keep it, or remove it.
+6. **Build.** Claude writes the code until the tests and the gate pass. Claude designs the code
+   by the SOLID principles, at solo scale: one responsibility for each module, and external
+   services behind small interfaces. Claude cannot change a locked test. If a test looks wrong, Claude asks you: send it back to QA, keep it, or remove it.
 7. **Verify.** `scripts/gate.sh` must pass. Claude also starts the app and checks each «Done when»
    item. After 3 failed attempts, Claude stops and asks you.
 8. **Review and QA run.** `M` gets the review. 🔴 gets the review and the QA run, at the same time.

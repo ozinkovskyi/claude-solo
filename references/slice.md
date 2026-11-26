@@ -59,6 +59,9 @@ no agents at all.
      change the code» / «Drop the test» (the reason goes in the commit body). After QA changes a
      test: run the post-check again and lock again.
    - Your own unit tests go in separate files, never in the locked ones.
+   - Design the code by `solid.md`: one responsibility for each function and module; external
+     services, the clock and random values behind small interfaces that tests can fake. Apply it
+     to the code of this slice only; a design problem in other code goes to `## Chores`.
    - Without QA tests: a `🔴` slice is always test-first; other slices get a test where the logic
      is non-trivial or a regression would be silent. Pure UI wiring may go without a test — say
      so in the handoff.

@@ -52,6 +52,9 @@ Only real alternatives. One option is fine when the choice is obvious; never mor
 
 - Solo scale: one developer, few users, v1. Prefer the boring option that the project already
   uses. No new service, layer or dependency without a concrete need in this task.
+- Design by the SOLID principles at solo scale: name the one responsibility of each module
+  that you add; put external services, the clock and random values behind small interfaces that
+  tests can fake. Add no abstraction without a second case or a test need, and no DI container.
 - Follow `docs/DECISIONS.md`. If the task gives a reason to revisit a decision, show that as an
   option and say why.
 - A stack task (skeleton): each option is a stack with its official generator command, the

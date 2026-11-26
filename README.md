@@ -37,6 +37,7 @@ the ceremony:
 | A copy-ready handoff with the next command after every stage | "What do I do now?" |
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
 | Plain, controlled English: everything Solo writes follows [ASD-STE100](https://www.asd-ste100.org/) | Long, vague prose |
+| SOLID design at solo scale: one responsibility per module, external services behind small interfaces | Layers and DI containers for a future that may never come |
 
 ## Keep cognitive ownership
 

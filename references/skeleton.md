@@ -33,7 +33,9 @@ commit.
    <dir> -- --template react-ts`, `uv init`, `cargo new`, `rails new`, `go mod init`). Do not
    hand-write what a generator produces. Keep the versions the generator picks.
 4. **The thin path.** One hardcoded flow through every layer that the core loop needs — for
-   example, a page that calls an endpoint, which writes and reads one row and shows it. Default
+   example, a page that calls an endpoint, which writes and reads one row and shows it. Keep the
+   handler, the logic and the storage access in separate functions (`solid.md`: S and D), but
+   add no extra layers. Default
    styling only. Auth only if v1 needs it — then a stub.
 5. **Tooling.** A formatter + linter (generator defaults or the ecosystem standard), a test
    runner, `.gitignore` (with `.env` ignored; commit `.env.example` if env vars exist). CI: if

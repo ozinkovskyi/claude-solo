@@ -8,7 +8,9 @@
    the first wrong value. Do not patch the symptom where it appears if the cause is upstream.
 3. **Pin it.** Write a test that fails because of the bug (if the layer has tests; otherwise a
    scripted repro). Run it and see it fail for the right reason.
-4. **Minimal fix.** No refactors on the side — they go to `## Chores` in `docs/PLAN.md`.
+4. **Minimal fix.** No refactors on the side — they go to `## Chores` in `docs/PLAN.md`. If the
+   root cause is a design problem (`solid.md`), fix the bug minimally now and add the refactor
+   to `## Chores` with the cost that it removes.
 5. **Verify.** The pinning test passes, the gate (`scripts/gate.sh`, or the `CLAUDE.md` commands
    when it is missing) is green, and a quick real run of the affected flow works. A bug in a `🔴`
    area (auth, money, user data, security) → also a review with `--uncommitted` per

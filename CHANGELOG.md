@@ -3,6 +3,10 @@
 ## 0.5.0 — 2026-11-26 · Open source
 
 - Open source under the MIT License.
+- **SOLID at solo scale** (`references/solid.md`): the developer, the architect, QA and the
+  reviewer use the SOLID principles — one responsibility per module, external services behind
+  small interfaces that tests can fake — with no abstraction without a second case or a test
+  need. The project `CLAUDE.md` template carries the rule.
 - The goal is now explicit: Solo keeps **cognitive ownership** with the user. A new principle in
   `SKILL.md` — options with costs, never a silent choice; the reason on disk; small diffs; the
   handoff names what to read and what to try.

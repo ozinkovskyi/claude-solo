@@ -244,7 +244,8 @@ Run `/solo plan` again at any time to re-plan: done slices stay as they are.
 4. **Mark** — the slice becomes `[~]` in `docs/PLAN.md`, so you can `/clear` and resume.
 5. **QA tests first** (`M`, 🔴) — QA writes failing tests from «Done when» and the edge cases,
    then they are locked.
-6. **Build** — the developer makes the QA tests and the gate green. New ideas go to `## Later`.
+6. **Build** — the developer makes the QA tests and the gate green, and designs the code by the
+   SOLID principles at solo scale (`references/solid.md`). New ideas go to `## Later`.
 7. **Verify** — `scripts/gate.sh` is green **and** Claude starts the app and checks every «Done
    when» item. Green tests alone are not enough.
 8. **Review and QA run** (`M`: review; 🔴: both, in parallel) — Claude verifies each finding,
@@ -480,6 +481,7 @@ S → dev + gate · M → + QA tests first + review · 🔴 → + architect opti
 | `references/roles.md` | which roles run, the briefs, the QA post-check, review and findings |
 | `references/handoff.md` | the handoff block and its variants |
 | `references/ste.md` | the ASD-STE100 writing rules for every output |
+| `references/solid.md` | the SOLID design rules at solo scale |
 | `references/ask-style.md` | how questions are written |
 | `references/review-brief.md` | the prompt the reviewer gets (`{scope}` is filled by the script) |
 | `agents/solo-*.md` | the role agents — edit here, then run `scripts/install-agents.sh` |
