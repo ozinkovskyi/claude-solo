@@ -83,6 +83,10 @@ Status line: `solo · v1: 4/9 slices done · tidy in 2 · next: slice S05 "Edit 
 
 ## Principles (every stage)
 
+- **Cognitive ownership.** The user must understand every part of the product and make every
+  decision. Give options with their costs; never make a silent choice. Write the reason in
+  `docs/DECISIONS.md`. Keep each diff small enough to read. In the handoff, name what to read
+  and what to try.
 - **State lives on disk** — `docs/SPEC.md`, `docs/PLAN.md`, `docs/DECISIONS.md`, `CLAUDE.md`, git
   history. Every stage re-reads them and never relies on chat memory. That makes `/clear`
   between stages safe and cheap.

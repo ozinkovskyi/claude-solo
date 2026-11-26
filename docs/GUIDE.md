@@ -3,8 +3,9 @@
 [← Back to the README](../README.md) · [How Solo decides, step by step](LIFECYCLE.md)
 
 `/solo` is a Claude Code skill that takes you from a raw idea to working software in small,
-verified steps. You are the **CTO / Product Owner**: you decide what to build and accept the
-work. Role agents — an architect, QA, a reviewer from another model — and a commit gate join each
+verified steps, and keeps **cognitive ownership** with you: you understand every part of the
+product and make every decision. You are the **CTO / Product Owner**: you decide what to build
+and accept the work. Role agents — an architect, QA, a reviewer from another model — and a commit gate join each
 slice according to its risk. The skill keeps the parts of Spec-Driven Development (SDD) that pay
 off for one person and drops the team ceremony.
 

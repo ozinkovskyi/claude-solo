@@ -2,12 +2,15 @@
 
 # Solo
 
-**Build a new product alone with Claude Code: from a raw idea to working software, in small, verified slices.**
+**Build a new product alone with Claude Code — and keep cognitive ownership of it.**
+
+From a raw idea to working software, in small, verified slices that you understand.
 
 You are the CTO and Product Owner. An architect, a QA engineer and a reviewer from another AI model prepare and check the work, and a git gate keeps a red commit out of your history.
 
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
-![Status](https://img.shields.io/badge/status-private%20preview-6b7280)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Cognitive ownership](https://img.shields.io/badge/cognitive-ownership-8250df)
 ![Gate tests](https://img.shields.io/badge/gate%20tests-26%2F26-2ea44f)
 ![Writing: ASD-STE100](https://img.shields.io/badge/writing-ASD--STE100-1f6feb)
 
@@ -34,6 +37,22 @@ the ceremony:
 | A copy-ready handoff with the next command after every stage | "What do I do now?" |
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
 | Plain, controlled English: everything Solo writes follows [ASD-STE100](https://www.asd-ste100.org/) | Long, vague prose |
+
+## Keep cognitive ownership
+
+AI can write code faster than you can read it. Then the product works, but you do not know why,
+and you cannot change it safely. **Solo keeps cognitive ownership with you:** you understand every
+part of your product, and you make every decision. The agents do the typing and the checking.
+
+| How Solo keeps you the owner | What it does |
+|---|---|
+| **You write the WHAT** | The spec is one page, from your words. Claude asks; it does not invent the product. |
+| **You make each decision** | The architect gives 1–3 options with their costs. QA lists the questions that the spec does not answer. You choose. |
+| **Every decision has a reason on disk** | `docs/DECISIONS.md` keeps one line for each: the decision, why, and when to revisit it. |
+| **Diffs small enough to read** | A slice is at most 3 hours of work: one commit, one thing that you can try. |
+| **The handoff tells you what to read** | Each stage names the files to review and one action to try yourself. |
+| **Tests that check your intent** | QA writes the tests from your spec, before the code. Another model reviews the diff. |
+| **Plain language** | Every text is in ASD-STE100 English: short sentences that you read fast and translate without error. |
 
 ## How it works
 
@@ -112,7 +131,7 @@ Without it, a Claude agent does the review.
 
 ```bash
 # 1. Install the skill for your user
-git clone git@github.com:ozinkovskyi/claude-solo.git ~/.claude/skills/solo
+git clone https://github.com/ozinkovskyi/claude-solo.git ~/.claude/skills/solo
 
 # 2. Install the role agents (architect, QA, reviewer)
 ~/.claude/skills/solo/scripts/install-agents.sh
@@ -184,6 +203,7 @@ Yes, at any time. The next stage reads what is on disk.
 The handoff block, the gates and the self-check come from the `sdd:*` Spec-Driven Development
 skills for Claude Code. Solo is their lightweight solo variant.
 
-## Status
+## License and contributions
 
-Private preview. Not open source yet — please do not redistribute. Feedback is welcome.
+Open source under the [MIT License](LICENSE). Issues and pull requests are welcome — please
+write them in plain English; Solo itself writes in ASD-STE100.
