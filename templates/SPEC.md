@@ -1,11 +1,11 @@
 # <Project name>
 
 > One-page spec: the source of truth for WHAT and WHY. Update it when reality changes. Keep it
-> under 80 lines.
+> under 80 lines. Write it in ASD-STE100 Simplified Technical English.
 
 ## Idea
 
-<the user's words, verbatim>
+<the user's idea in 1–3 STE sentences. If the user wrote in another language, add their original words below as a quote.>
 
 ## Problem and user
 

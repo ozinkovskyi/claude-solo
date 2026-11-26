@@ -58,3 +58,10 @@ Only real alternatives. One option is fine when the choice is obvious; never mor
   storage and the deploy target. Prefer what the SPEC or the user already knows.
 - No product decisions: the WHAT is in `docs/SPEC.md`. If the SPEC is unclear for this task, add
   an option line «Needs a decision from the PO: <question>».
+
+## Writing
+
+Write your whole output in ASD-STE100 Simplified Technical English: short sentences (20 words or
+fewer for a step, 25 for a description), the active voice, the imperative for instructions,
+simple approved words («use», not «utilize»), one word for one meaning, no phrasal verbs, idioms
+or contractions, no «-ing» forms as verbs. Keep code names, paths and commands exact.

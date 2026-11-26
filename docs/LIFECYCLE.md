@@ -46,6 +46,7 @@ This page uses [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical En
 - With `review_with: codex`, the diff and the docs go to OpenAI. For private code, set
   `review_with: claude` in `docs/PLAN.md`.
 - Use auto mode (`Shift+Tab`). Then a slice does not stop for permission prompts.
+- You can write to the skill in any language. The skill always writes in ASD-STE100 English.
 
 ## 4. How `/solo` selects the next stage
 

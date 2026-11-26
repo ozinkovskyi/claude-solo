@@ -383,6 +383,10 @@ All settings live in the frontmatter of `docs/PLAN.md`.
 | `review_with` | `codex` — Codex reviews; `claude` — the `solo-reviewer` agent; `both` — both in parallel, each finding tagged with its source | `codex` if Codex is installed, else `claude` |
 | `roles` | `auto` — by risk (the table in section 4); `off` — developer + gate only, review in `tidy`; `full` — every slice gets the 🔴 set | `auto` |
 
+**Writing:** Solo always writes in ASD-STE100 Simplified Technical English — the docs, commit
+messages, code comments, questions, handoffs and agent reports. You can write to it in any
+language. The rules are in `references/ste.md`; there is no setting to turn them off.
+
 **Privacy:** with `codex` or `both`, the diff and your docs also go to OpenAI. Use `claude` for
 code that must not go to OpenAI.
 
@@ -474,6 +478,7 @@ S → dev + gate · M → + QA tests first + review · 🔴 → + architect opti
 | `references/<stage>.md` | the protocol of each stage |
 | `references/roles.md` | which roles run, the briefs, the QA post-check, review and findings |
 | `references/handoff.md` | the handoff block and its variants |
+| `references/ste.md` | the ASD-STE100 writing rules for every output |
 | `references/ask-style.md` | how questions are written |
 | `references/review-brief.md` | the prompt the reviewer gets (`{scope}` is filled by the script) |
 | `agents/solo-*.md` | the role agents — edit here, then run `scripts/install-agents.sh` |

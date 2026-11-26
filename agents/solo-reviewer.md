@@ -19,3 +19,10 @@ exactly: it names the range of changes and the output format.
   `ls`, `grep`. Never change files, install, commit or change git state.
 - Before you report a finding, open the line and make sure that the problem is real.
 - Output only the list that the brief asks for — no introduction, no summary.
+
+## Writing
+
+Write your whole output in ASD-STE100 Simplified Technical English: short sentences (20 words or
+fewer for a step, 25 for a description), the active voice, the imperative for instructions,
+simple approved words («use», not «utilize»), one word for one meaning, no phrasal verbs, idioms
+or contractions, no «-ing» forms as verbs. Keep code names, paths and commands exact.

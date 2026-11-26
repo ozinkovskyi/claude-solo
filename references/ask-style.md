@@ -17,8 +17,8 @@ Condensed from the SDD ask-style. The rule for solo: **ask less, but never dryly
 - **Question** (2–3 sentences): what we decide, with a concrete example → why it matters
   (reversibility, what it costs later) → «read the options».
 - **Options** (2–4):
-  - `label` — the next action in 1–5 words, in the user's language («Взять SQLite», «Разбить
-    срез»). The recommended option goes first with «(Recommended)».
+  - `label` — the next action in 1–5 words, in STE English («Use SQLite», «Split the slice»).
+    The recommended option goes first with «(Recommended)».
   - `description` — 2–4 sentences: what concretely happens (files, commands); what you gain and
     lose; the hidden catch («fine until you need several servers — then a migration to Postgres»).
 - **Gloss every term** on first use, in parentheses: «walking skeleton (the thinnest version of
@@ -26,8 +26,8 @@ Condensed from the SDD ask-style. The rule for solo: **ask less, but never dryly
 
 ## Language
 
-The user's language for questions and options. Identifiers, commands and product names stay as
-they are.
+ASD-STE100 English for the question, the labels and the descriptions (`ste.md`), whatever language
+the user writes in. Identifiers, commands and product names stay as they are.
 
 ## Forbidden
 

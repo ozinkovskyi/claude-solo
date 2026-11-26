@@ -9,6 +9,7 @@ You are the CTO and Product Owner. An architect, a QA engineer and a reviewer fr
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
 ![Status](https://img.shields.io/badge/status-private%20preview-6b7280)
 ![Gate tests](https://img.shields.io/badge/gate%20tests-26%2F26-2ea44f)
+![Writing: ASD-STE100](https://img.shields.io/badge/writing-ASD--STE100-1f6feb)
 
 </div>
 
@@ -32,6 +33,7 @@ the ceremony:
 | Test-first and an independent review — **where the risk is** | The same heavy process for every change |
 | A copy-ready handoff with the next command after every stage | "What do I do now?" |
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
+| Plain, controlled English: everything Solo writes follows [ASD-STE100](https://www.asd-ste100.org/) | Long, vague prose |
 
 ## How it works
 
@@ -136,6 +138,8 @@ it loads the guard hook. Forgot where you are? Type `/solo`.
 - **New ideas go to `## Later`**, never into the current slice.
 - **Approve a «solo guard» prompt only if you asked for that bypass.**
 - **The skill never pushes.** Pushing is your call.
+- **Write to it in any language.** Solo always writes in ASD-STE100 Simplified Technical English:
+  the docs, commits, questions, handoffs and agent reports.
 
 ## Settings
 

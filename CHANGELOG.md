@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-11-26 · ASD-STE100 everywhere
+
+- Every text that Solo writes follows ASD-STE100 Simplified Technical English: the project docs,
+  commit messages, code comments, questions and options, the status line, the handoff, the agent
+  briefs and outputs, and the review findings. The rules are in `references/ste.md`.
+- The user can write in any language; Solo answers in STE English. `docs/SPEC.md` keeps the
+  user's original words as a quote when they are not in English.
+- The role agents and the review brief carry the same rules. The project `CLAUDE.md` template
+  asks for STE in normal sessions too.
+
 ## 0.3.0 — 2026-11-26 · The gate moves into git
 
 Two cross-model reviews of the skill itself (Codex CLI) found 20 issues; all were fixed.

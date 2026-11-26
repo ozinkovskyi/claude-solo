@@ -30,6 +30,7 @@ bare prose or a bare «Next: X».
 
 ## Rules
 
+- Write the block in ASD-STE100 (`ste.md`): short sentences, the imperative, simple words.
 - **What I did** is self-contained: name the files and the commit (short sha + subject) so the
   user does not scroll up. A slice where roles ran adds one roles line, for example
   `- roles: architect (2 options, you chose 1) · QA 6 tests red→green · gate ✓ · review: codex — 3 findings, 1 false · QA run — 1 finding, fixed`. The `self-check: N/N pass` line is mandatory — a failure reads

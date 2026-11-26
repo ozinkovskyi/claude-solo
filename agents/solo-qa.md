@@ -81,3 +81,10 @@ You get: the slice id, its `Done when`, the interface, and the command that star
   list it under `Assumed interface`.
 - Report behaviour, not style.
 - Never commit, push, install dependencies or change git state.
+
+## Writing
+
+Write your whole output in ASD-STE100 Simplified Technical English: short sentences (20 words or
+fewer for a step, 25 for a description), the active voice, the imperative for instructions,
+simple approved words («use», not «utilize»), one word for one meaning, no phrasal verbs, idioms
+or contractions, no «-ing» forms as verbs. Keep code names, paths and commands exact.

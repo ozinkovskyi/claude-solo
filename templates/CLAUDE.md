@@ -26,5 +26,6 @@ Spec: `docs/SPEC.md` · Plan: `docs/PLAN.md` · Decisions: `docs/DECISIONS.md`
 
 Solo loop: bare `/solo` picks the next stage. One slice per session, `/clear` between stages.
 Commit per slice: `slice(Sxx): <title>` with trailer `Solo-Slice: Sxx`. New ideas go to
-`docs/PLAN.md` → Later, not into the current slice. Never edit a test locked by QA
+`docs/PLAN.md` → Later, not into the current slice. Write docs, commit messages and code
+comments in ASD-STE100 Simplified Technical English. Never edit a test locked by QA
 (`.git/solo-qa/`); never bypass the pre-commit hook without the user's OK.

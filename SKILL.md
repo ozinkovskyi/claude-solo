@@ -55,8 +55,8 @@ the work. Agents prepare and check, never decide. Full rules: `references/roles.
 3. Any other text → if `docs/SPEC.md` does not exist, treat the text as the raw idea and run
    `spec`; otherwise print the command table above and stop.
 
-Always Read `references/handoff.md` before finishing a stage, `references/ask-style.md` before
-the first `AskUserQuestion` of a run, and `references/roles.md` before a `slice` or before you
+Always Read `references/ste.md` before the first text of a run, `references/handoff.md` before
+finishing a stage, `references/ask-style.md` before the first `AskUserQuestion` of a run, and `references/roles.md` before a `slice` or before you
 dispatch any role. Scripts are in `scripts/` of this skill's base directory: call them by
 absolute path from the project root. At the start of `slice`, `tidy` and `fix`, run
 `scripts/qa-lock.sh prune` — it removes QA locks whose slice commit already exists.
@@ -107,9 +107,11 @@ Status line: `solo · v1: 4/9 slices done · tidy in 2 · next: slice S05 "Edit 
   the last thing printed, every run.
 - **One commit per stage**, with the subject the stage names. Never push. Never commit secrets
   (`.env`, keys) — check `git status` before committing.
-- **Language.** Talk to the user in their language. Artifact prose is in the user's language;
-  headings, ids (`S01`, `O1`, `D-001`), frontmatter, commit subjects and code stay English —
-  the self-checks and state detection grep them.
+- **Writing: ASD-STE100, always.** Every text this skill writes — the docs, commit messages, code
+  comments, questions and options, the status line, the handoff, the agent briefs — is in
+  ASD-STE100 Simplified Technical English (`references/ste.md`). The user can write in any
+  language; the skill answers in STE English. Ids (`S01`, `O1`, `D-001`), headings, frontmatter
+  and commit prefixes keep their fixed form — the self-checks and state detection grep them.
 
 ## When to hand a slice to SDD
 
@@ -121,7 +123,7 @@ slice in `docs/PLAN.md` with a link to `docs/features/<slug>/`.
 
 ## Files
 
-- `references/` — `handoff.md`, `ask-style.md`, `roles.md`, `review-brief.md`, `spec.md`,
+- `references/` — `ste.md`, `handoff.md`, `ask-style.md`, `roles.md`, `review-brief.md`, `spec.md`,
   `skeleton.md`, `plan.md`, `slice.md`, `tidy.md`, `fix.md`
 - `agents/` — `solo-architect.md`, `solo-qa.md`, `solo-reviewer.md` (the source; installed into
   `~/.claude/agents/` by `scripts/install-agents.sh`)
