@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cross-model review with Codex CLI, read-only. Run it from inside the project repo.
 #
-#   codex-review.sh --base <rev>  [--focus "<text>"]   review the commits <rev>..HEAD (tidy)
+#   codex-review.sh --base <rev>  [--focus "<text>"]   review the commits <rev>..HEAD (qa)
 #   codex-review.sh --uncommitted [--focus "<text>"]   review the uncommitted changes (one stage)
 #   add --print-brief to print the brief only (for the Claude reviewer) and run nothing
 #

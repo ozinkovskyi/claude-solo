@@ -41,7 +41,7 @@ solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x
 3. **`stage`** — one stage in each run (section 4). The first code stage prepares the project and
    the gate. The idea and the plan go into the commit of the first stage.
 4. **The plan is done** — Claude asks for the next stages. `plan` adds them with the next ids.
-5. **`fix <bug>`** and **`tidy`** — at any time, when you ask. Then the loop continues.
+5. **`fix <bug>`** and **`qa`** — at any time, when you ask. Then the loop continues.
 
 ## 4. The life of a stage
 
@@ -73,17 +73,17 @@ Claude records it in `## Decisions` and commits only `docs/PLAN.md`.
 `building` → Claude reads `git status` and the diff and says where it resumes. It continues at
 the build, or at the verify step when the code looks complete.
 
-## 5. The life of a tidy
+## 5. The life of a `qa` review
 
 1. You ask for it. After 4 stages, the end block offers it in one line. Claude never starts it alone.
-2. No stage commit after the last `tidy:` commit → Claude says so and stops.
-3. The range is the commits after the newest `tidy:` commit, or after the first commit.
+2. No stage commit after the last `qa:` or `tidy:` commit → Claude says so and stops.
+3. The range is the commits after the newest `qa:` or `tidy:` commit, or after the first commit.
 4. Codex (or `solo-reviewer`) reads the range and gives at most 10 findings.
 5. Claude verifies each finding. It drops the false findings and names them.
 6. You select the findings to fix. Claude fixes them and runs the gate.
 7. Claude makes sure that the `CLAUDE.md` commands work, that `docs/IDEA.md` is true, and that each
    status in `docs/PLAN.md` is true.
-8. Claude makes a `tidy:` commit. When nothing changed, the commit is empty: it marks the review.
+8. Claude makes a `qa:` commit. When nothing changed, the commit is empty: it marks the review.
 
 ## 6. Who decides
 
@@ -94,7 +94,7 @@ the build, or at the verify step when the code looks complete.
 | «go», or a change to the card | The next step, from the disk |
 | To accept or to change a proposal, for example the stack | To stop after 3 failed attempts |
 | Which remarks on the plan to accept | To drop false findings (it names them) |
-| When a role, a code review or a tidy runs | To put new ideas and unfixed high or medium findings in `## Later` |
+| When a role, a code review or a `qa` review runs | To put new ideas and unfixed high or medium findings in `## Later` |
 | Which findings to fix | To recommend SDD for a risky stage, in one line |
 | Each bypass of the gate, and the gate in the first code stage | — |
 

@@ -60,7 +60,7 @@ ok "$(guard "$(bj "$L lock S03 tests/s03.test.js")")" pass "guard: first lock of
 ok "$(try commit -qm 'slice(S02): x' -m 'Solo-Slice: S02')" allowed "exact locked test staged"
 ok "$(guard "$(bj "$L clear S02")")" pass "guard: clear after the slice commit"
 echo '// later change' >> tests/s02.test.js; git add -A
-ok "$(try commit -qm 'tidy: x')" allowed "stale lock is ignored after its slice commit"
+ok "$(try commit -qm 'qa: x')" allowed "stale lock is ignored after its slice commit"
 ok "$("$L" prune | grep -c pruned)" 1 "prune removes the stale lock"
 
 echo "== stage trailer (Solo-Stage)"
@@ -71,7 +71,7 @@ git add -A
 ok "$(try commit -qm 'stage(S05): x' -m 'Solo-Stage: S05')" allowed "stage commit with the exact locked test"
 ok "$(guard "$(bj "$L clear S05")")" pass "guard: clear after the stage commit"
 echo '// later change' >> tests/s05.test.js; git add -A
-ok "$(try commit -qm 'tidy: y')" allowed "stale stage lock is ignored after its stage commit"
+ok "$(try commit -qm 'qa: y')" allowed "stale stage lock is ignored after its stage commit"
 ok "$("$L" prune | grep -c pruned)" 1 "prune removes the stale stage lock"
 
 echo "== merge commit"

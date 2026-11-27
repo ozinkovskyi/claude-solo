@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — 2026-11-27 · `/solo tidy` is now `/solo qa`
+
+- The command `tidy` is now `qa`: `references/qa.md`, commits `qa: <summary>`. `tidy` stays an
+  alias, and `qa` counts a `tidy:` commit as a review.
+- The `qa` command is not the QA role: «QA on this stage» still goes to `stage` and runs
+  `solo-qa`.
+
 ## 0.7.0 — 2026-11-27 · Names and folders that read as a map
 
 - New `references/names-and-folders.md`. Each name tells what the code does: a verb for a

@@ -84,14 +84,15 @@ because of the bug, makes the minimal fix and does a quick real run. A refactor 
 A gap in a «Done when» gets a new line `(added by fix)`. Commit: `fix: <short>` with the trailer
 `Solo-Fix: <stage id or none>`. The end block names the stage to resume.
 
-### `/solo tidy`
+### `/solo qa`
 
-It runs only when you ask. After 4 stages, the end block offers it in one line. The range starts
-after the newest `tidy:` commit, or after the first commit. Codex reviews the range when it is
-installed, else `solo-reviewer`. Claude verifies each finding, names the false ones, and shows a
-numbered list with a fix for each. You say what to fix: «fix 1 and 3», «all high». Unfixed high
+It runs only when you ask. It is not the QA role («QA on this stage»): the role tests one stage.
+After 4 stages, the end block offers it in one line. The range starts after the newest `qa:` or
+`tidy:` commit, or after the first commit. Codex reviews the range when it is installed, else
+`solo-reviewer`. Claude verifies each finding, names the false ones, and shows a numbered list
+with a fix for each. You say what to fix: «fix 1 and 3», «all high». Unfixed high
 and medium findings go to `## Later`; low ones are dropped. Claude also checks that `CLAUDE.md`,
-`docs/IDEA.md` and each status are true. Commit: `tidy: <summary>`, empty when nothing changed.
+`docs/IDEA.md` and each status are true. Commit: `qa: <summary>`, empty when nothing changed.
 
 ## 3. The talk before a stage
 
@@ -118,8 +119,8 @@ A proposal is always one recommendation, never a menu. Claude does not ask about
 | File | What it holds | Who changes it |
 |---|---|---|
 | `docs/IDEA.md` | your idea: a quote and 3–7 bullets | `idea`; `stage` when reality contradicts it |
-| `docs/PLAN.md` | the stages table, `## Review`, `## Stages`, `## Decisions`, `## Later` | `plan`, `stage`, `fix`, `tidy` |
-| `CLAUDE.md` | the commands, the structure, the conventions (`Tests:`) | the first code stage; `stage`, `tidy` |
+| `docs/PLAN.md` | the stages table, `## Review`, `## Stages`, `## Decisions`, `## Later` | `plan`, `stage`, `fix`, `qa` |
+| `CLAUDE.md` | the commands, the structure, the conventions (`Tests:`) | the first code stage; `stage`, `qa` |
 | `scripts/gate.sh` | each check that must pass before a commit | the first code stage; you |
 | `.githooks/`, `.claude/hooks/solo-guard.sh`, `.claude/settings.json` | the git hooks and the guard | the first code stage |
 | `.git/solo-qa/` | the QA test locks (not tracked) | `stage`, only when you ask for QA |
@@ -134,8 +135,8 @@ A proposal is always one recommendation, never a menu. Claude does not ask about
 ```
 
 The status goes `todo` → `talk` → `building` → `done`. You can edit each file by hand: the next
-command reads the disk. Do not change the commit prefixes (`stage(Sxx):`, `fix:`, `tidy:`) or the
-trailers (`Solo-Stage:`, `Solo-Fix:`): `tidy` and the QA lock read them. The skill never pushes.
+command reads the disk. Do not change the commit prefixes (`stage(Sxx):`, `fix:`, `qa:`) or the
+trailers (`Solo-Stage:`, `Solo-Fix:`): `qa` and the QA lock read them. The skill never pushes.
 
 ## 5. The gate
 
@@ -185,8 +186,9 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 | `docs/SPEC.md` | read as the idea; `/solo idea` is not necessary |
 | `docs/DECISIONS.md` | `stage` writes the decisions there, not into `## Decisions` |
 | a `docs/PLAN.md` with checkboxes | each slice is a stage: `[ ]` = `todo`, `[~]` = `building`, `[x]` = `done` |
-| `slice(Sxx):` commits, the `Solo-Slice:` trailer | `tidy`, the git hook and `qa-lock.sh` still read them |
-| the frontmatter keys `tidy_every`, `review_with`, `roles` | not used: ask for a tidy, a role or a reviewer in words |
+| `slice(Sxx):` commits, the `Solo-Slice:` trailer | `qa`, the git hook and `qa-lock.sh` still read them |
+| `/solo tidy`, `tidy:` commits (solo ≤ 0.7) | `tidy` is an alias of `qa`; `qa` counts a `tidy:` commit as a review |
+| the frontmatter keys `tidy_every`, `review_with`, `roles` | not used: ask for a review, a role or a reviewer in words |
 | the sizes `S` / `M`, the 🔴 mark, roles by risk | not used: roles run only when you ask; risky code still gets the test first |
 | question rounds, option menus, assumption checks | removed: Claude records your words and shows one card |
 
@@ -212,9 +214,9 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 /solo plan <stages>   record your stages, at most 5 remarks     → the talk of S01
 /solo stage [Sxx]     talk → «go» → build, run, commit          → the talk of the next stage
 /solo fix <bug>       reproduce, pin with a test, minimal fix   → the stage to resume
-/solo tidy            code review by another model, cleanup     → the talk of the next stage
+/solo qa              code review by another model, cleanup     → the talk of the next stage
 /solo                 the next step, from the disk
 
 Talk: ask the owner → you give the details · Claude proposes → one proposal · — → the card
-Roles, code review, tidy: only when you ask · «go» starts the build · never bypass the gate
+Roles, code review, qa: only when you ask · «go» starts the build · never bypass the gate
 ```

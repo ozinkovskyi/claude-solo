@@ -16,7 +16,7 @@ Then the next step, in the same reply:
 | `plan` | the talk of the first stage (`stage.md` step 2) |
 | `stage` | the talk of the next stage; nothing open → «The plan is done» and ask for the next stages |
 | `fix` | one line: the stage to resume, named explicitly |
-| `tidy` | the talk of the next stage |
+| `qa` | the talk of the next stage |
 
 ## Rules
 
@@ -27,5 +27,5 @@ Then the next step, in the same reply:
 - `/clear` is optional: say «`/clear` is safe now — `/solo` resumes from disk» only when the
   context is large.
 - After the gate was installed: say that a restart of Claude Code loads the guard hook.
-- After 4 stages since the last `tidy:` commit, add one line: «A review by another model is
-  available: `/solo tidy`.» Never run it without the owner.
+- After 4 stages since the last `qa:` or `tidy:` commit, add one line: «A review by another model
+  is available: `/solo qa`.» Never run it without the owner.

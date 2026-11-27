@@ -7,7 +7,7 @@ description: >
   owner asked for it), the owner says "go" or changes it, then Claude builds the stage, runs it for
   real and commits. No interviews, no option menus, no AskUserQuestion. State on disk, one commit per
   stage, an optional git quality gate. Use when the user types /solo or /solo
-  idea|plan|stage|fix|tidy, or asks to start a project alone and fast ("solo workflow",
+  idea|plan|stage|fix|qa, or asks to start a project alone and fast ("solo workflow",
   "соло-цикл", "новый проект соло", "следующий этап", "next stage"). For a large risky feature in a
   codebase that already has users, the sdd:* skills fit better.
 ---
@@ -16,7 +16,7 @@ description: >
 
 ```
 idea → plan (the owner's) → review → [talk → go → build] → [talk → go → build] → … → plan done
-                       fix <bug> · tidy — any time, when the owner asks
+                       fix <bug> · qa — any time, when the owner asks
 ```
 
 | Command | What it does | Writes |
@@ -25,11 +25,11 @@ idea → plan (the owner's) → review → [talk → go → build] → [talk →
 | `/solo plan <stages>` | record the owner's stages, review them in short remarks, start the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage [Sxx]` | the talk before the stage; on «go» build it, run it for real, commit | code, `docs/PLAN.md` |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | code |
-| `/solo tidy` | only when the owner asks: a review by Codex (another model) or the `solo-reviewer` agent, fix, sync docs | code, docs |
+| `/solo qa` | only when the owner asks: a review by Codex (another model) or the `solo-reviewer` agent, fix, sync docs | code, docs |
 | `/solo` | detect the next step from disk and run it | — |
 
-Aliases from solo ≤ 0.5: `spec` → `idea`, `slice` → `stage`. `skeleton` → tell the owner in one
-line: «Add the initialization as a stage of the plan», then stop.
+Aliases from solo ≤ 0.5: `spec` → `idea`, `slice` → `stage`. From solo ≤ 0.7: `tidy` → `qa`.
+`skeleton` → tell the owner in one line: «Add the initialization as a stage of the plan», then stop.
 
 ## The owner and Claude
 
@@ -49,6 +49,8 @@ Claude records, reviews, proposes when the owner asks, and builds. Full rules: `
 
 1. First argument is a command name or an alias → Read `references/<command>.md` (relative to
    this skill's base directory) and follow it exactly. Pass the remaining arguments to it.
+   Text that asks for the QA role («QA on this stage», «tests first») is not the `qa` command:
+   it goes to rule 3.
 2. No argument, or `next` / `continue` / `go` → run **State detection**, then Read and run the
    detected command's reference.
 3. Any other text → if `docs/IDEA.md` (or `docs/SPEC.md` from solo ≤ 0.5) does not exist, the text
@@ -107,7 +109,7 @@ developer joins. Path: `/sdd:survey` once, then `/sdd:specify <slug> --depth=eas
 ## Files
 
 - `references/` — `talk.md`, `ste.md`, `solid.md`, `names-and-folders.md`, `handoff.md`,
-  `idea.md`, `plan.md`, `stage.md`, `gate.md`, `fix.md`, `tidy.md`, `roles.md`, `review-brief.md`
+  `idea.md`, `plan.md`, `stage.md`, `gate.md`, `fix.md`, `qa.md`, `roles.md`, `review-brief.md`
 - `agents/` — `solo-architect.md`, `solo-qa.md`, `solo-reviewer.md` (installed into
   `~/.claude/agents/` by `scripts/install-agents.sh`; they run only when the owner asks)
 - `scripts/` — `codex-review.sh`, `qa-lock.sh`, `install-agents.sh`, `test-gate.sh` (end-to-end

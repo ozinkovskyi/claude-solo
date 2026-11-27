@@ -56,7 +56,7 @@ before Claude builds it.
 
 ```text
 idea → plan (yours) → review → [talk → go → build] → [talk → go → build] → … → plan done
-                     fix <bug> · tidy — any time, when you ask
+                     fix <bug> · qa — any time, when you ask
 ```
 
 | Command | What happens | You get |
@@ -65,7 +65,7 @@ idea → plan (yours) → review → [talk → go → build] → [talk → go �
 | `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
-| `/solo tidy` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
+| `/solo qa` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
 | `/solo` | reads the disk and runs the next step | — |
 
 You can also type plain text after `/solo`: with no idea on disk it is the idea; with no plan it is
@@ -105,7 +105,7 @@ agents join **only when you ask** in words:
 | «research X», «architect» | `solo-architect` | reads the code and the web; Claude turns it into one recommendation | nothing |
 | «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
 | «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
-| «review this stage», `/solo tidy` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
+| «review this stage», `/solo qa` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 
 ## The gate
 
@@ -166,7 +166,7 @@ Claude Code once, so that it loads the guard hook. Forgot where you are? Type `/
 - **[User guide](docs/GUIDE.md)** — every command, the files in your project, the talk modes,
   troubleshooting, a cheat sheet.
 - **[How Solo decides, step by step](docs/LIFECYCLE.md)** — sessions, state detection, the
-  lifecycle of a project, a stage, a tidy, and who decides what.
+  lifecycle of a project, a stage, a `qa` review, and who decides what.
 - **[Changelog](CHANGELOG.md)**
 
 ## FAQ

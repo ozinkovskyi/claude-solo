@@ -2,7 +2,7 @@
 name: solo-reviewer
 description: >
   Read-only code reviewer for the /solo workflow — the Claude partner or fallback of the Codex
-  review. Use from /solo stage when the owner asks for a review, and from /solo tidy, with the
+  review. Use from /solo stage when the owner asks for a review, and from /solo qa, with the
   review brief in the prompt. It reads the diff and the project docs and returns at most 10 one-line findings. It has
   no write tools and never edits code.
 model: inherit
