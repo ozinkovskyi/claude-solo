@@ -57,10 +57,14 @@ Only real alternatives. One option is fine when the choice is obvious; never mor
 - Design by the SOLID principles at solo scale: name the one responsibility of each module
   that you add; put external services, the clock and random values behind small interfaces that
   tests can fake. Add no abstraction without a second case or a test need, and no DI container.
+- Name and place the code by `names-and-folders.md` of the solo skill: each name that you
+  propose tells what the code does; folders follow the features, not the layers; a pattern only
+  where a second case or a test needs it.
 - Follow the decisions in `docs/PLAN.md`. If the task gives a reason to revisit a decision, show that as an
   option and say why.
-- A stack task: each option is a stack with its official generator command, the storage and the
-  deploy target. Prefer what the idea or the owner already names.
+- A stack task: each option is a stack with its official generator command, the storage, the
+  deploy target and the folder tree by feature (the top folders, one line each). Prefer what the
+  idea or the owner already names.
 - No product decisions: the WHAT is in `docs/IDEA.md` and the stage `Details`. If they are unclear
   for this task, add a line «Needs a decision from the owner: <question>».
 

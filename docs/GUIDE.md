@@ -61,8 +61,8 @@ and its status, and adds or changes the stages that you name.
 Without an id, Claude takes the stage in progress, or the first `todo` stage.
 1. **Talk** — the status becomes `talk`. Claude talks by the `Talk` mode (section 3) and stops.
 2. **Go** — you say «go», and the status becomes `building`. Any other answer changes the card.
-3. **Build** — by `CLAUDE.md` and SOLID at solo scale. Auth, money, data loss and security get the
-   test first. New ideas go to `## Later`, not into the stage.
+3. **Build** — by `CLAUDE.md`, SOLID at solo scale and self-descriptive names and folders. Auth,
+   money, data loss and security get the test first. New ideas go to `## Later`, not into the stage.
 4. **Verify** — the gate (or the `CLAUDE.md` commands) is green, **and** Claude starts the app and
    checks each «Done when» item. Red after 3 honest attempts → Claude stops, tells you, and waits.
 5. **Record** — the status becomes `done`, with a `Result` line. A choice that is hard to reverse
@@ -71,8 +71,8 @@ Without an id, Claude takes the stage in progress, or the first `todo` stage.
    the talk of the next stage, in the same reply. The first commit also holds the idea and the plan.
 
 **The first code stage** (no app code yet) prepares the project and has no feature work. Its card
-has the official generator, a formatter, a linter, a test runner and one smoke test. It also has
-`.gitignore`, `CLAUDE.md` and the gate. Remove an item from the card if you do not want it.
+has the official generator, the folder architecture by feature, a formatter, a linter, a test
+runner and one smoke test. It also has `.gitignore`, `CLAUDE.md` and the gate. Remove an item from the card if you do not want it.
 
 **A decision-only stage** (for example, the stack) is `done` when you accept the proposal. Claude
 records it in `## Decisions` and commits only `docs/PLAN.md`.

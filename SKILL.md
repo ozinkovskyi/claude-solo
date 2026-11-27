@@ -56,10 +56,10 @@ Claude records, reviews, proposes when the owner asks, and builds. Full rules: `
    run `plan`. Otherwise the text is the owner's answer in the current stage talk: run `stage`.
 
 Always Read `references/talk.md` before the first text of a run, `references/ste.md` before you
-write a file, `references/solid.md` before you write or design code (`stage`, `fix`), and
-`references/handoff.md` before you finish a command. Read `references/roles.md` only when the
-owner asks for a role. Scripts are in `scripts/` of this skill's base directory: call them by
-absolute path from the project root.
+write a file, `references/solid.md` and `references/names-and-folders.md` before you write or
+design code (`stage`, `fix`), and `references/handoff.md` before you finish a command. Read
+`references/roles.md` only when the owner asks for a role. Scripts are in `scripts/` of this
+skill's base directory: call them by absolute path from the project root.
 
 ## State detection (bare `/solo`)
 
@@ -88,6 +88,8 @@ counts as `## Later`.
 - **Write only what someone reads again.** The idea, the plan with its decisions, `CLAUDE.md`.
   No Arc42, C4, ADR files, OpenAPI or task graphs.
 - **Design: SOLID, at solo scale** (`references/solid.md`). Apply it to the code of the stage only.
+- **Names and folders read as a map** (`references/names-and-folders.md`). Each name tells what
+  the code does. The folders follow the features; the first code stage chooses them.
 - **One commit per stage**, with the subject the command names. Never push. Never commit secrets
   (`.env`, keys) — check `git status` before you commit.
 - **Languages.** Files, commit messages and code comments are in ASD-STE100 English
@@ -104,8 +106,8 @@ developer joins. Path: `/sdd:survey` once, then `/sdd:specify <slug> --depth=eas
 
 ## Files
 
-- `references/` — `talk.md`, `ste.md`, `solid.md`, `handoff.md`, `idea.md`, `plan.md`,
-  `stage.md`, `gate.md`, `fix.md`, `tidy.md`, `roles.md`, `review-brief.md`
+- `references/` — `talk.md`, `ste.md`, `solid.md`, `names-and-folders.md`, `handoff.md`,
+  `idea.md`, `plan.md`, `stage.md`, `gate.md`, `fix.md`, `tidy.md`, `roles.md`, `review-brief.md`
 - `agents/` — `solo-architect.md`, `solo-qa.md`, `solo-reviewer.md` (installed into
   `~/.claude/agents/` by `scripts/install-agents.sh`; they run only when the owner asks)
 - `scripts/` — `codex-review.sh`, `qa-lock.sh`, `install-agents.sh`, `test-gate.sh` (end-to-end

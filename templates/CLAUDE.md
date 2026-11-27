@@ -14,6 +14,8 @@ Idea: `docs/IDEA.md` · Plan and decisions: `docs/PLAN.md`
 
 ## Structure
 
+- `src/features/<feature>/` — one folder for each feature of the product
+- `src/shared/` — the code that two or more features use · `src/adapters/` — external services
 - `<dir>/` — <what lives here>
 
 ## Conventions
@@ -22,6 +24,8 @@ Idea: `docs/IDEA.md` · Plan and decisions: `docs/PLAN.md`
 - Tests: `<dir and file pattern, e.g. tests/**/*.test.ts>` — QA writes new files here
 - Design: SOLID at solo scale — one responsibility for each module; external services, the clock
   and random values behind small interfaces; no abstraction without a second case or a test need
+- Names and folders: each name tells what the code does (a verb for a function, a noun for a
+  type, no `utils` or `helpers`); one folder for each feature; the same suffix for one role
 - …
 
 ## Workflow

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 — 2026-11-27 · Names and folders that read as a map
+
+- New `references/names-and-folders.md`. Each name tells what the code does: a verb for a
+  function, a question for a boolean, a noun for a type, full words, no `utils` or `helpers`. One
+  role has the same suffix in each feature.
+- The first code stage chooses the folder architecture by feature (`src/features/<feature>/`,
+  `src/shared/`, `src/adapters/`, a thin entry point). `CLAUDE.md` → `Structure` and
+  `## Decisions` record it.
+- A pattern (adapter, repository, registry, composition root) only where a second case or a test
+  needs it. Its name is in the file name.
+- `stage`, `fix`, the review brief, the architect, QA and the `CLAUDE.md` template use the new
+  rules. A stage does not rename or move other code: that goes to `## Later`.
+
 ## 0.6.0 — 2026-11-26 · The owner designs, Claude builds
 
 **Breaking:** the workflow is now led by the owner. The interview, the option menus and the

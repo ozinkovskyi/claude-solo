@@ -34,6 +34,7 @@ person:
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
 | Architect, QA and a cross-model review — **when you ask** | The same heavy process for every change |
 | Files in [ASD-STE100](https://www.asd-ste100.org/) English; the chat in your language | Long, vague prose |
+| Names that tell what the code does, one folder for each feature: the code reads as a map | `utils.ts`, `helpers/`, folders by layer |
 
 ## Keep cognitive ownership
 

@@ -53,7 +53,8 @@ solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x
    proposal, or shows the card. Then it stops.
 4. **Go.** You say «go», and the status becomes `building`. Any other answer changes the card, and
    Claude waits again.
-5. **Build.** Claude writes the code and the tests by `CLAUDE.md` and SOLID at solo scale. A role
+5. **Build.** Claude writes the code and the tests by `CLAUDE.md`, SOLID at solo scale and
+   self-descriptive names and folders. A role
    runs only when you asked for it.
 6. **Verify.** The gate (or the `CLAUDE.md` commands) is green, and an active QA lock passes
    `qa-lock.sh check`. Claude also starts the app and checks each «Done when» item.

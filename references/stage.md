@@ -44,6 +44,8 @@ stage. The owner designs; Claude builds what the owner accepted.
    - Follow `CLAUDE.md` and the existing code. Read only the code that the stage touches.
    - Design by `solid.md`: one responsibility for each module; external services, the clock and
      random values behind small interfaces that tests can fake. Apply it to this stage's code only.
+   - Name and place the code by `names-and-folders.md`: each new name tells what the code does,
+     and a new file goes into the folder of its feature. Do not rename or move other code.
    - Tests: write a test where the logic is not trivial or a regression would be silent. Auth,
      money, data loss or security → test first.
    - No new dependency without a reason; a notable one gets a line in `## Decisions`. New ideas go
@@ -53,9 +55,10 @@ stage. The owner designs; Claude builds what the owner accepted.
    `scripts/gate.sh`: add «install the gate (`gate.md`)» to the card once; the owner can remove it.
    **The first code stage** (the repo has no app code yet). Its card includes, unless the owner
    removes them: the project structure (the official generator, non-interactive, when one exists),
-   a formatter and a linter, a test runner, one smoke test of the thinnest path, `.gitignore`
-   (`.env` ignored), `CLAUDE.md` from `../templates/CLAUDE.md` with the commands that worked, and
-   the gate from `gate.md`. No feature work in it: the first feature is the next stage.
+   the folder architecture by feature (`names-and-folders.md`, recorded in `CLAUDE.md` →
+   `Structure` and in `## Decisions`), a formatter and a linter, a test runner, one smoke test of
+   the thinnest path, `.gitignore` (`.env` ignored), `CLAUDE.md` from `../templates/CLAUDE.md`
+   with the commands that worked, and the gate from `gate.md`. No feature work in it: the first feature is the next stage.
 6. **Verify — both parts:**
    1. The gate (`scripts/gate.sh`) or the `CLAUDE.md` commands are green. When the stage has a QA
       lock, `../scripts/qa-lock.sh check <Sxx>` passes.

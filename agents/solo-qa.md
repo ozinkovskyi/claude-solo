@@ -79,6 +79,8 @@ You get: the stage id, its `Done when`, the interface, and the command that star
   interface that you got. A missing detail → choose the simplest form that the stage details imply and
   list it under `Assumed interface`.
 - Report behaviour, not style.
+- Name each test by the behaviour that it checks (`refuses an expense without an amount`), and
+  name each test file by its stage and feature.
 - Never call a real external service (payments, email, an LLM API) in a test. Use the fake that
   the interface allows (dependency inversion). If the interface gives no way to pass a fake,
   list it under `Needs a PO decision` — the developer must add one.
