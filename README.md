@@ -56,7 +56,7 @@ before Claude builds it.
 
 ```text
 idea → plan (yours) → review → [talk → go → build] → [talk → go → build] → … → plan done
-                     fix <bug> · qa — any time, when you ask
+            review — before «go», when you ask · fix <bug> · qa — any time, when you ask
 ```
 
 | Command | What happens | You get |
@@ -64,6 +64,7 @@ idea → plan (yours) → review → [talk → go → build] → [talk → go �
 | `/solo idea <text>` | Claude records your idea — no questions | `docs/IDEA.md` |
 | `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
+| `/solo review [focus]` | before «go», when you ask: Codex (another model) checks the card of Claude against your words, the decisions and the code | verified findings; you take the ones you want |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
 | `/solo qa` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
 | `/solo` | reads the disk and runs the next step | — |
@@ -105,6 +106,7 @@ agents join **only when you ask** in words:
 | «research X», «architect» | `solo-architect` | reads the code and the web; Claude turns it into one recommendation | nothing |
 | «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
 | «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
+| `/solo review` | Codex CLI, or `solo-reviewer` | reads the card of Claude before «go», against your words, the decisions and the code | nothing |
 | «review this stage», `/solo qa` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 
 ## The gate

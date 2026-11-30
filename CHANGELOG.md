@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0 — 2026-11-30 · `/solo review` — another model checks the plan of Claude
+
+- New command `review` (`references/review.md`). In the talk of a stage, before «go», Codex reads
+  the card of Claude («What I will do», «Done when»), a proposal or a split. It checks the plan
+  against the owner's words, `## Decisions`, `CLAUDE.md` and the code as it is now.
+- New brief `references/plan-review-brief.md` and the mode `--plan <file>` of
+  `scripts/codex-review.sh`. Without Codex, `solo-reviewer` gets the same brief.
+- Claude verifies each finding and shows a numbered list with a change to the card for each. The
+  owner takes the findings in words. The review changes no file and makes no commit.
+- For a stage in `building`, `review` runs the code review of the stage (`--uncommitted`).
+
 ## 0.8.0 — 2026-11-27 · `/solo tidy` is now `/solo qa`
 
 - The command `tidy` is now `qa`: `references/qa.md`, commits `qa: <summary>`. `tidy` stays an

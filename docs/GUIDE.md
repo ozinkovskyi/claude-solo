@@ -18,8 +18,8 @@ reason too. Path: `/sdd:survey`, then `/sdd:specify <slug> --depth=easy`, throug
 | What | Why | Check |
 |---|---|---|
 | Claude Code, git | run the skill; keep the state and the history | `claude --version`, `git --version` |
-| The role agents (optional) | architect, QA, code reviewer — only when you ask | `ls ~/.claude/agents/solo-*` |
-| Codex CLI, `jq` (optional) | a code review by another model; an exact parse in the guard | `codex login status`, `jq --version` |
+| The role agents (optional) | architect, QA, reviewer — only when you ask | `ls ~/.claude/agents/solo-*` |
+| Codex CLI, `jq` (optional) | a review of the plan or the code by another model; an exact parse in the guard | `codex login status`, `jq --version` |
 | Playwright or Claude in Chrome (optional) | browser checks in a stage | — |
 
 Install the agents with `~/.claude/skills/solo/scripts/install-agents.sh`, and again after a change
@@ -76,6 +76,17 @@ runner and one smoke test. It also has `.gitignore`, `CLAUDE.md` and the gate. R
 
 **A decision-only stage** (for example, the stack) is `done` when you accept the proposal. Claude
 records it in `## Decisions` and commits only `docs/PLAN.md`.
+
+### `/solo review [focus]`
+
+It runs only when you ask, in the talk of a stage, before «go». Codex reads the card of Claude
+(«What I will do», «Done when»), a proposal or a split. It checks the plan against your words, the
+`Details`, `## Decisions`, `CLAUDE.md` and the code as it is now. Without Codex, `solo-reviewer`
+does it. The text after `review` is the focus: `/solo review check the SSE route`. Claude verifies
+each finding, names the false ones, and shows a numbered list with a change to the card for each.
+You say what to take: «take 1 and 3», «all», or «go» for the card as it is. The review changes no
+file and makes no commit. The stage stays in `talk`. For a stage in `building`, `/solo review`
+reviews the code of the stage instead (`--uncommitted`).
 
 ### `/solo fix <bug>`
 
@@ -213,6 +224,7 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 /solo idea <text>     record the idea, no questions             → tell the plan
 /solo plan <stages>   record your stages, at most 5 remarks     → the talk of S01
 /solo stage [Sxx]     talk → «go» → build, run, commit          → the talk of the next stage
+/solo review [focus]  Codex checks the card before «go»          → take findings, or «go»
 /solo fix <bug>       reproduce, pin with a test, minimal fix   → the stage to resume
 /solo qa              code review by another model, cleanup     → the talk of the next stage
 /solo                 the next step, from the disk

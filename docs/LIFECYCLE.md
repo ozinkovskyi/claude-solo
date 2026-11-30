@@ -41,7 +41,8 @@ solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x
 3. **`stage`** — one stage in each run (section 4). The first code stage prepares the project and
    the gate. The idea and the plan go into the commit of the first stage.
 4. **The plan is done** — Claude asks for the next stages. `plan` adds them with the next ids.
-5. **`fix <bug>`** and **`qa`** — at any time, when you ask. Then the loop continues.
+5. **`review`** — in the talk of a stage, before «go», when you ask. Codex checks the card.
+6. **`fix <bug>`** and **`qa`** — at any time, when you ask. Then the loop continues.
 
 ## 4. The life of a stage
 
@@ -94,8 +95,8 @@ the build, or at the verify step when the code looks complete.
 | «go», or a change to the card | The next step, from the disk |
 | To accept or to change a proposal, for example the stack | To stop after 3 failed attempts |
 | Which remarks on the plan to accept | To drop false findings (it names them) |
-| When a role, a code review or a `qa` review runs | To put new ideas and unfixed high or medium findings in `## Later` |
-| Which findings to fix | To recommend SDD for a risky stage, in one line |
+| When a role, a review of the plan, a code review or a `qa` review runs | To put new ideas and unfixed high or medium findings in `## Later` |
+| Which findings to fix, and which findings go into the card | To recommend SDD for a risky stage, in one line |
 | Each bypass of the gate, and the gate in the first code stage | — |
 
 ## 7. Notes

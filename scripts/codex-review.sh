@@ -3,23 +3,25 @@
 #
 #   codex-review.sh --base <rev>  [--focus "<text>"]   review the commits <rev>..HEAD (qa)
 #   codex-review.sh --uncommitted [--focus "<text>"]   review the uncommitted changes (one stage)
+#   codex-review.sh --plan <file> [--focus "<text>"]   review the plan of a stage before «go» (review)
 #   add --print-brief to print the brief only (for the Claude reviewer) and run nothing
 #
 # Prints the findings to stdout.
 # Exit: 0 ok · 2 usage · 3 codex missing or logged out · 4 codex failed or empty output.
 set -euo pipefail
 skill="$(cd "$(dirname "$0")/.." && pwd)"
-mode="" base="" focus="" print_only=0
+mode="" base="" plan="" focus="" print_only=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --base) mode=base; base="${2:?--base needs a revision}"; shift 2 ;;
     --uncommitted) mode=uncommitted; shift ;;
+    --plan) mode=plan; plan="${2:?--plan needs a file}"; shift 2 ;;
     --focus) focus="${2:?--focus needs text}"; shift 2 ;;
     --print-brief) print_only=1; shift ;;
     *) echo "codex-review: unknown argument: $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$mode" ] || { sed -n '2,9p' "$0" >&2; exit 2; }
+[ -n "$mode" ] || { sed -n '2,10p' "$0" >&2; exit 2; }
 
 root="$(git rev-parse --show-toplevel)"
 if [ "$mode" = base ]; then
@@ -27,11 +29,23 @@ if [ "$mode" = base ]; then
   base="$(git -C "$root" rev-parse --verify --quiet "$base^{commit}")" \
     || { echo "codex-review: unknown revision" >&2; exit 2; }
   scope="Range: the commits $base..HEAD. Run \`git log --oneline $base..HEAD\` and \`git diff $base..HEAD\`."
-else
+elif [ "$mode" = uncommitted ]; then
   scope="Range: the uncommitted changes of one stage. Run \`git status --short\` and \`git diff HEAD\`, and read every untracked file that \`git status\` lists."
+else
+  [ -s "$plan" ] || { echo "codex-review: the plan file is missing or empty: $plan" >&2; exit 2; }
 fi
 
 brief() {
+  if [ "$mode" = plan ]; then
+    # The plan goes into the brief: Codex does not need to read a file outside the repo.
+    cat "$skill/references/plan-review-brief.md"
+    if [ -n "$focus" ]; then
+      printf '\nExtra focus: %s\n' "$focus"
+    fi
+    printf '\n## The plan\n\n'
+    cat "$plan"
+    return
+  fi
   sed "s|{scope}|$scope|" "$skill/references/review-brief.md"
   if [ -n "$focus" ]; then
     printf '\nExtra focus: %s\n' "$focus"

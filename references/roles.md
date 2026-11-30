@@ -75,7 +75,8 @@ The QA limits line (put it into every TESTS brief, with N = 8, or 12 for auth, m
   Never skip the review silently.
 - `claude` → `solo-reviewer` with the `--print-brief` output.
 - The reviewer: Codex when `command -v codex` succeeds, else `solo-reviewer`. The owner can name it.
-- Range: a stage → `--uncommitted`; the `qa` command → `--base <base>`.
+- Range: a stage → `--uncommitted`; the `qa` command → `--base <base>`; the `review` command (the
+  plan of a stage before «go») → `--plan <file>`.
 - **Verify every finding yourself** — open the line, or repeat the QA step. Drop false positives
   and name them: the other model can be wrong too.
 - Show the verified findings as a numbered list, each with the fix you recommend. The owner says

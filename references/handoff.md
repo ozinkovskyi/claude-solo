@@ -15,6 +15,7 @@ Then the next step, in the same reply:
 | `idea` | «Tell the plan: the stages in order.» |
 | `plan` | the talk of the first stage (`stage.md` step 2) |
 | `stage` | the talk of the next stage; nothing open → «The plan is done» and ask for the next stages |
+| `review` | one line: which findings to take into the card, or «go» for the card as it is |
 | `fix` | one line: the stage to resume, named explicitly |
 | `qa` | the talk of the next stage |
 
