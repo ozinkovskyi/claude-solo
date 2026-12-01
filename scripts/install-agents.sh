@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy the solo role agents (architect, QA, reviewer) into ~/.claude/agents/.
+# Copy the solo role agents (architect, designer, QA, reviewer) into ~/.claude/agents/.
 # Claude Code usually loads new or changed agents at once; if not, restart it.
 # Edit the agents in the skill folder (agents/), never in ~/.claude/agents/ — this script overwrites them.
 set -euo pipefail

@@ -31,6 +31,8 @@ stage. The owner designs; Claude builds what the owner accepted.
    - «What I will do»: 4–10 concrete bullets — the files and folders, the commands, the tests.
      Small details with a sane default are decided here; the owner can change them.
    - «Done when»: 1–3 checks a person can see when they run it.
+   - A stage that changes what a user sees or does → one line before the last line: «A UX/UI
+     designer is available: say "designer".» Never run the designer without the owner.
    - A stage larger than about 3 hours → say so, and show in the card a split into two stages
      (`Sxxa`, `Sxxb`). The owner decides; on «go», change the table and build the first part.
    - The last line: «Say "go", or tell me what to change.»
@@ -50,7 +52,8 @@ stage. The owner designs; Claude builds what the owner accepted.
      money, data loss or security → test first.
    - No new dependency without a reason; a notable one gets a line in `## Decisions`. New ideas go
      to `## Later` in `docs/PLAN.md`, not into this stage.
-   - The owner asked for a role («QA on this stage», «review it», «research X») → `roles.md`.
+   - The owner asked for a role («QA on this stage», «review it», «research X», «designer»,
+     «check the UX») → `roles.md`.
 5. **No gate yet.** A project from solo ≤ 0.5, or one where the owner removed the gate, has no
    `scripts/gate.sh`: add «install the gate (`gate.md`)» to the card once; the owner can remove it.
    **The first code stage** (the repo has no app code yet). Its card includes, unless the owner

@@ -18,9 +18,9 @@ reason too. Path: `/sdd:survey`, then `/sdd:specify <slug> --depth=easy`, throug
 | What | Why | Check |
 |---|---|---|
 | Claude Code, git | run the skill; keep the state and the history | `claude --version`, `git --version` |
-| The role agents (optional) | architect, QA, reviewer — only when you ask | `ls ~/.claude/agents/solo-*` |
+| The role agents (optional) | architect, designer, QA, reviewer — only when you ask | `ls ~/.claude/agents/solo-*` |
 | Codex CLI, `jq` (optional) | a review of the plan or the code by another model; an exact parse in the guard | `codex login status`, `jq --version` |
-| Playwright or Claude in Chrome (optional) | browser checks in a stage | — |
+| Playwright or Claude in Chrome (optional) | browser checks in a stage; the UX audit of the designer | — |
 
 Install the agents with `~/.claude/skills/solo/scripts/install-agents.sh`, and again after a change
 to the skill. Without them, Claude runs the same role text in a general-purpose agent. After a
@@ -176,13 +176,19 @@ The role agents run only when you ask in words. They prepare and check; they nev
 | You say | What runs | When |
 |---|---|---|
 | «research X», «architect: look at Y» | `solo-architect` (no write tools) | before the card; Claude writes one proposal from its output |
+| «designer», «UX for this stage» | `solo-designer`, DESIGN mode (it changes no file) | before the card; Claude writes the card from its design |
 | «QA on this stage», «tests first» | `solo-qa`, TESTS mode | after «go», before the build |
 | «check it like a user» | `solo-qa`, RUN mode (it changes no file) | after the build, before the commit |
+| «check the UX», «UX audit» | `solo-designer`, AUDIT mode (it changes no file) | after the build, before the commit; or at any time |
 | «review this stage» | the code reviewer, on the uncommitted changes | after the build, before the commit |
 
 - **QA tests first:** at most 8 tests (12 for auth, money, data loss or security), and no code.
   Claude undoes (or shows you) each QA change outside the test paths, and shows you the `Needs a
   PO decision` lines. Then `scripts/qa-lock.sh` locks the tests. Claude never edits a locked test.
+- **The designer** speaks for your users. DESIGN gives one design: the problem of the user, the
+  flow, the states (empty, loading, error), the visible text, WCAG 2.2 AA, and the interface that
+  QA tests. AUDIT uses the app in a browser at 1280 px and 375 px width and gives at most 10
+  findings. Claude verifies them; you say what to fix. A card of a UI stage reminds you of it.
 - **The code reviewer** is Codex when it is installed, else `solo-reviewer`. You can name it.
   With Codex, the diff and your docs go to OpenAI: for private code, ask for `solo-reviewer`.
 

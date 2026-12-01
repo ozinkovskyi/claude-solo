@@ -32,7 +32,7 @@ person:
 | State on disk, so `/clear` and restarts lose nothing | Long chat sessions that drift |
 | Each stage run for real, one commit per stage | Arc42, C4 diagrams, ADR files, OpenAPI, task graphs |
 | A quality gate in git that you cannot skip by accident | Promises in a prompt |
-| Architect, QA and a cross-model review — **when you ask** | The same heavy process for every change |
+| Architect, UX/UI designer, QA and a cross-model review — **when you ask** | The same heavy process for every change |
 | Files in [ASD-STE100](https://www.asd-ste100.org/) English; the chat in your language | Long, vague prose |
 | Names that tell what the code does, one folder for each feature: the code reads as a map | `utils.ts`, `helpers/`, folders by layer |
 
@@ -104,8 +104,10 @@ agents join **only when you ask** in words:
 | You say | Who joins | Does | Can change |
 |---|---|---|---|
 | «research X», «architect» | `solo-architect` | reads the code and the web; Claude turns it into one recommendation | nothing |
+| «designer», «UX for this stage» | `solo-designer` (DESIGN) | finds the problem of your users; gives one design: the flow, the states, the visible text, accessibility; Claude writes the card from it | nothing |
 | «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
 | «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
+| «check the UX», «UX audit» | `solo-designer` (AUDIT) | uses the app in a browser like a new user, at desktop and phone width; at most 10 UX/UI findings, the largest harm to the user first | nothing |
 | `/solo review` | Codex CLI, or `solo-reviewer` | reads the card of Claude before «go», against your words, the decisions and the code | nothing |
 | «review this stage», `/solo qa` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 
@@ -132,7 +134,7 @@ Without it, a Claude agent does the review.
 # 1. Install the skill for your user
 git clone https://github.com/ozinkovskyi/claude-solo.git ~/.claude/skills/solo
 
-# 2. Install the role agents (architect, QA, reviewer)
+# 2. Install the role agents (architect, designer, QA, reviewer)
 ~/.claude/skills/solo/scripts/install-agents.sh
 
 # 3. Start a new project

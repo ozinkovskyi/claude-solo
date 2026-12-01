@@ -1,7 +1,8 @@
 # Roles — on request only
 
 The owner is the architect and decides. The role agents run **only when the owner asks** for them
-in words: «QA on this stage», «review this stage», «research X», «architect: look at Y». They
+in words: «QA on this stage», «review this stage», «research X», «architect: look at Y»,
+«designer», «check the UX». They
 prepare and check; they never decide. Without a request, a stage runs with the developer (you)
 and the gate only.
 
@@ -10,6 +11,7 @@ and the gate only.
 | **Owner** | the user | everything | — |
 | **Architect** | agent `solo-architect` | nothing | no Write/Edit tools |
 | **QA** | agent `solo-qa` (TESTS and RUN modes) | new test files only (TESTS); nothing (RUN) | the post-check below + `scripts/qa-lock.sh` |
+| **Designer** | agent `solo-designer` (DESIGN and AUDIT modes) | nothing | no Write/Edit tools + the designer post-check below |
 | **Developer** | the main session (you) | code and docs | the QA lock and the gate |
 | **Reviewer** | Codex (`scripts/codex-review.sh`), or agent `solo-reviewer` | nothing | Codex read-only sandbox; no Write/Edit tools |
 | **Quality gates** | `scripts/gate.sh` + `.githooks/pre-commit` + `.claude/hooks/solo-guard.sh` | — | git runs the pre-commit hook for every commit; the guard asks the owner before a bypass |
@@ -17,13 +19,15 @@ and the gate only.
 | The owner asks | What runs | When in the stage |
 |---|---|---|
 | «research X», «architect» | `solo-architect` | before the card: use its output to write **one** recommendation in the card — never show the owner its options as a menu |
+| «designer», «UX for this stage», «design X» | `solo-designer` DESIGN mode | before the card: use its design to write the card (the flow, the states, the visible text) — **one** design, never a menu |
 | «QA on this stage», «tests first» | `solo-qa` TESTS mode, then the post-check and the lock | after «go», before the build |
 | «check it like a user» | `solo-qa` RUN mode | after the build, before the commit |
+| «check the UX», «designer: look at it», «UX audit» | `solo-designer` AUDIT mode | after the build, before the commit; or at any time, on the whole product |
 | «review this stage» | the reviewer, range `--uncommitted` | after the build, before the commit |
 
 ## Dispatch
 
-- Use `subagent_type: solo-architect | solo-qa | solo-reviewer`. When that type is not in the
+- Use `subagent_type: solo-architect | solo-designer | solo-qa | solo-reviewer`. When that type is not in the
   list of available agents (not installed, or not loaded yet — a restart loads it), use
   `general-purpose` and put the body of `../agents/solo-<role>.md` (the text after the
   frontmatter) at the start of the prompt. The post-checks run in both cases.
@@ -36,6 +40,8 @@ and the gate only.
 | Role | Brief |
 |---|---|
 | Architect | the stage row and its `Details`; `docs/IDEA.md`; the related `## Decisions` lines; the owner's question in words |
+| Designer, DESIGN mode | «Mode: DESIGN»; the stage row and its `Details`; `docs/IDEA.md`; the related `## Decisions` lines; the dev command from `CLAUDE.md`; the owner's words |
+| Designer, AUDIT mode | «Mode: AUDIT»; the stage id, its `Details` and `Done when`, or «the whole product»; the dev command from `CLAUDE.md`, or the URL of the running app; the owner's focus |
 | QA, TESTS mode | «Mode: TESTS»; the stage id, its `Details` and `Done when`; `docs/IDEA.md`; the interface from the card; and the limits line below, word for word |
 | QA, RUN mode | «Mode: RUN»; the stage id, its `Details` and `Done when`; the interface; the dev command from `CLAUDE.md` |
 | Reviewer | the output of `../scripts/codex-review.sh --print-brief <range> [--focus …]` |
@@ -46,6 +52,25 @@ The QA limits line (put it into every TESTS brief, with N = 8, or 12 for auth, m
 > kind, not even a throwaway copy outside the repo. Return exactly the TESTS-mode format, with a
 > separate `Needs a PO decision:` line for every behaviour that the idea and the stage details do not define (do not
 > decide it yourself in the tests — write the simplest reading and list it there).
+
+## The designer post-check
+
+The designer changes no file. A `general-purpose` fallback has the write tools, and Bash or a
+browser tool can write a file too.
+
+1. Before the dispatch: `../scripts/qa-lock.sh snapshot <Sxx>`. Use the id of the current stage,
+   or of the last `done` stage for an audit of the whole product.
+2. After it: `../scripts/qa-lock.sh changed <Sxx>`. Each path in the output is a change of the
+   designer. Undo it when it was clean before (a new file → delete it; a tracked file →
+   `git checkout -- <path>`). A file that was already dirty → show the owner its diff and ask.
+   Say what you undid in one line.
+3. **Verify each finding** of an audit: open the page or the line. Drop a false finding and name
+   it.
+4. DESIGN mode: write the card from the design. Put the `Needs a decision from the owner` lines
+   into the card, each with the simplest reading that you recommend.
+5. AUDIT mode: show the verified findings as a numbered list, each with the fix. The owner says in
+   words what to fix. The fixes go into the current stage. Not fixed: high/med → `## Later` in
+   `docs/PLAN.md`; low → dropped, listed in the end block.
 
 ## The QA post-check (TESTS mode)
 

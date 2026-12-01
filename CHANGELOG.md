@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0 — 2026-12-01 · `solo-designer` — a UX/UI designer that speaks for the users
+
+- New role agent `agents/solo-designer.md`. It runs only when the owner asks, and it changes no
+  file (`disallowedTools: Write, Edit, NotebookEdit` and a post-check with `qa-lock.sh`).
+- DESIGN mode («designer», «UX for this stage»): before the card, it finds the problem of the
+  user and gives one design. The design has the flow, the screens, the states, the visible text,
+  WCAG 2.2 AA and the interface that QA tests. Claude writes the card from it.
+- AUDIT mode («check the UX», «UX audit»): after the build, or on the whole product. It uses the
+  app in a browser at 1280 px and 375 px width and gives at most 10 findings, the largest harm to
+  the user first. Claude verifies them; the owner says what to fix.
+- The card of a stage that changes what a user sees or does reminds the owner of the designer in
+  one line.
+- After an update, run `scripts/install-agents.sh`.
+
 ## 0.9.1 — 2026-12-01 · The guard asks only when a command can go around the gate
 
 - `templates/solo-guard.sh` reads the words of each command, not the full text. The body of a
