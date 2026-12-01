@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 — 2026-12-01 · `/solo designer` — the designer as a command
+
+- New command `designer` (`references/designer.md`): `/solo designer [design|audit] [focus]`.
+- The state of the plan sets the mode: a stage in `talk` → DESIGN, and Claude changes the card; a
+  stage in `building` → AUDIT of the stage; no open stage → AUDIT of the whole product. The word
+  `design` or `audit` sets the mode explicitly.
+- The fixes of an audit of the whole product go into one commit `ux: <summary>`.
+- The card of a UI stage names the command: «A UX/UI designer is available: `/solo designer`.»
+
 ## 0.10.0 — 2026-12-01 · `solo-designer` — a UX/UI designer that speaks for the users
 
 - New role agent `agents/solo-designer.md`. It runs only when the owner asks, and it changes no

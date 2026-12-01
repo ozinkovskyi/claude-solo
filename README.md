@@ -57,6 +57,7 @@ before Claude builds it.
 ```text
 idea → plan (yours) → review → [talk → go → build] → [talk → go → build] → … → plan done
             review — before «go», when you ask · fix <bug> · qa — any time, when you ask
+            designer — UX/UI for your users: before «go», after the build, or on the whole product
 ```
 
 | Command | What happens | You get |
@@ -65,6 +66,7 @@ idea → plan (yours) → review → [talk → go → build] → [talk → go �
 | `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
 | `/solo review [focus]` | before «go», when you ask: Codex (another model) checks the card of Claude against your words, the decisions and the code | verified findings; you take the ones you want |
+| `/solo designer [design\|audit] [focus]` | when you ask: a UX/UI designer agent gives one design for the stage before «go», or uses the built stage or the whole product in a browser like a new user | a better card, or verified UX findings; you say what to fix |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
 | `/solo qa` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
 | `/solo` | reads the disk and runs the next step | — |
@@ -104,10 +106,10 @@ agents join **only when you ask** in words:
 | You say | Who joins | Does | Can change |
 |---|---|---|---|
 | «research X», «architect» | `solo-architect` | reads the code and the web; Claude turns it into one recommendation | nothing |
-| «designer», «UX for this stage» | `solo-designer` (DESIGN) | finds the problem of your users; gives one design: the flow, the states, the visible text, accessibility; Claude writes the card from it | nothing |
+| `/solo designer`, «designer» (a stage in `talk`) | `solo-designer` (DESIGN) | finds the problem of your users; gives one design: the flow, the states, the visible text, accessibility; Claude writes the card from it | nothing |
 | «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
 | «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
-| «check the UX», «UX audit» | `solo-designer` (AUDIT) | uses the app in a browser like a new user, at desktop and phone width; at most 10 UX/UI findings, the largest harm to the user first | nothing |
+| `/solo designer` (after the build, or no open stage), «check the UX» | `solo-designer` (AUDIT) | uses the app in a browser like a new user, at desktop and phone width; at most 10 UX/UI findings, the largest harm to the user first | nothing |
 | `/solo review` | Codex CLI, or `solo-reviewer` | reads the card of Claude before «go», against your words, the decisions and the code | nothing |
 | «review this stage», `/solo qa` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 

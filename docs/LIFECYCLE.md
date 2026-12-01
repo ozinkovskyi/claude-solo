@@ -42,7 +42,9 @@ solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x
    the gate. The idea and the plan go into the commit of the first stage.
 4. **The plan is done** — Claude asks for the next stages. `plan` adds them with the next ids.
 5. **`review`** — in the talk of a stage, before «go», when you ask. Codex checks the card.
-6. **`fix <bug>`** and **`qa`** — at any time, when you ask. Then the loop continues.
+6. **`designer`** — when you ask: a design in the talk of a stage, an audit after the build, or an
+   audit of the whole product.
+7. **`fix <bug>`** and **`qa`** — at any time, when you ask. Then the loop continues.
 
 ## 4. The life of a stage
 

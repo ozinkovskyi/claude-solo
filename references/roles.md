@@ -2,9 +2,9 @@
 
 The owner is the architect and decides. The role agents run **only when the owner asks** for them
 in words: «QA on this stage», «review this stage», «research X», «architect: look at Y»,
-«designer», «check the UX». They
-prepare and check; they never decide. Without a request, a stage runs with the developer (you)
-and the gate only.
+«designer», «check the UX». The command `/solo designer` (`designer.md`) runs the designer too.
+They prepare and check; they never decide. Without a request, a stage runs with the developer
+(you) and the gate only.
 
 | Role | Who | Can change | How the limit is enforced |
 |---|---|---|---|
@@ -69,7 +69,8 @@ browser tool can write a file too.
 4. DESIGN mode: write the card from the design. Put the `Needs a decision from the owner` lines
    into the card, each with the simplest reading that you recommend.
 5. AUDIT mode: show the verified findings as a numbered list, each with the fix. The owner says in
-   words what to fix. The fixes go into the current stage. Not fixed: high/med → `## Later` in
+   words what to fix. The fixes go into the current stage, or into a `ux:` commit after an audit
+   of the whole product (`designer.md` step 7). Not fixed: high/med → `## Later` in
    `docs/PLAN.md`; low → dropped, listed in the end block.
 
 ## The QA post-check (TESTS mode)

@@ -32,7 +32,7 @@ stage. The owner designs; Claude builds what the owner accepted.
      Small details with a sane default are decided here; the owner can change them.
    - «Done when»: 1–3 checks a person can see when they run it.
    - A stage that changes what a user sees or does → one line before the last line: «A UX/UI
-     designer is available: say "designer".» Never run the designer without the owner.
+     designer is available: `/solo designer`.» Never run the designer without the owner.
    - A stage larger than about 3 hours → say so, and show in the card a split into two stages
      (`Sxxa`, `Sxxb`). The owner decides; on «go», change the table and build the first part.
    - The last line: «Say "go", or tell me what to change.»

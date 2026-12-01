@@ -41,7 +41,7 @@ set). Keep the chat short and plain too. The owner's own words in `docs/IDEA.md`
 | Output | Language and note |
 |---|---|
 | `docs/IDEA.md`, `docs/PLAN.md`, `CLAUDE.md` | STE English; the owner's quote stays as the owner said it; headings, ids and statuses keep their fixed form |
-| Commit subjects and bodies | STE English; the prefixes (`stage(S05):`, `qa:`, `fix:`) stay exact |
+| Commit subjects and bodies | STE English; the prefixes (`stage(S05):`, `qa:`, `fix:`, `ux:`) stay exact |
 | Code comments | STE English; the project's own style rules come first, if it has them |
 | Briefs to the role agents and their outputs; review findings | STE English; the agents and the review brief carry the same rules |
 | The chat: the card, the proposal, the review remarks, the end block | the owner's language; paths, commands and ids stay exact |

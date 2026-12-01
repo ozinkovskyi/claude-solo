@@ -88,6 +88,23 @@ You say what to take: «take 1 and 3», «all», or «go» for the card as it is
 file and makes no commit. The stage stays in `talk`. For a stage in `building`, `/solo review`
 reviews the code of the stage instead (`--uncommitted`).
 
+### `/solo designer [design|audit] [focus]`
+
+It runs only when you ask. The agent `solo-designer` speaks for your users and changes no file.
+The state of the plan sets the mode; the word `design` or `audit` sets it explicitly:
+
+- **A stage in `talk` → DESIGN.** The designer finds the problem of the user and gives one design:
+  the flow, the screens, the states, the visible text, WCAG 2.2 AA. Claude shows the changed lines
+  of the card. You say «go», or what to change.
+- **A stage in `building` → AUDIT of the stage.** The designer uses the built stage in a browser at
+  1280 px and 375 px width. Claude verifies the findings; you say what to fix. The fixes go into
+  the stage commit.
+- **No open stage → AUDIT of the whole product.** The same check on the main jobs of the user. The
+  fixes go into one commit `ux: <summary>`.
+
+The text after the mode is the focus: `/solo designer audit the search dropdown`. Unfixed high or
+medium findings go to `## Later`.
+
 ### `/solo fix <bug>`
 
 There is no talk. Claude reproduces the bug and finds the root cause. It writes a test that fails
@@ -146,7 +163,7 @@ A proposal is always one recommendation, never a menu. Claude does not ask about
 ```
 
 The status goes `todo` → `talk` → `building` → `done`. You can edit each file by hand: the next
-command reads the disk. Do not change the commit prefixes (`stage(Sxx):`, `fix:`, `qa:`) or the
+command reads the disk. Do not change the commit prefixes (`stage(Sxx):`, `fix:`, `qa:`, `ux:`) or the
 trailers (`Solo-Stage:`, `Solo-Fix:`): `qa` and the QA lock read them. The skill never pushes.
 
 ## 5. The gate
@@ -176,10 +193,10 @@ The role agents run only when you ask in words. They prepare and check; they nev
 | You say | What runs | When |
 |---|---|---|
 | «research X», «architect: look at Y» | `solo-architect` (no write tools) | before the card; Claude writes one proposal from its output |
-| «designer», «UX for this stage» | `solo-designer`, DESIGN mode (it changes no file) | before the card; Claude writes the card from its design |
+| `/solo designer`, «designer» (a stage in `talk`) | `solo-designer`, DESIGN mode (it changes no file) | before the card; Claude writes the card from its design |
 | «QA on this stage», «tests first» | `solo-qa`, TESTS mode | after «go», before the build |
 | «check it like a user» | `solo-qa`, RUN mode (it changes no file) | after the build, before the commit |
-| «check the UX», «UX audit» | `solo-designer`, AUDIT mode (it changes no file) | after the build, before the commit; or at any time |
+| `/solo designer` (after the build, or no open stage), «check the UX» | `solo-designer`, AUDIT mode (it changes no file) | after the build, before the commit; or at any time |
 | «review this stage» | the code reviewer, on the uncommitted changes | after the build, before the commit |
 
 - **QA tests first:** at most 8 tests (12 for auth, money, data loss or security), and no code.
@@ -231,6 +248,7 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 /solo plan <stages>   record your stages, at most 5 remarks     → the talk of S01
 /solo stage [Sxx]     talk → «go» → build, run, commit          → the talk of the next stage
 /solo review [focus]  Codex checks the card before «go»          → take findings, or «go»
+/solo designer        UX/UI: a design before «go», or an audit  → «go», or the findings to fix
 /solo fix <bug>       reproduce, pin with a test, minimal fix   → the stage to resume
 /solo qa              code review by another model, cleanup     → the talk of the next stage
 /solo                 the next step, from the disk

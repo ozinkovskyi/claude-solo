@@ -16,6 +16,7 @@ Then the next step, in the same reply:
 | `plan` | the talk of the first stage (`stage.md` step 2) |
 | `stage` | the talk of the next stage; nothing open → «The plan is done» and ask for the next stages |
 | `review` | one line: which findings to take into the card, or «go» for the card as it is |
+| `designer` | DESIGN: «Say "go", or tell me what to change.» · AUDIT: one line: which findings to fix; after a `ux:` commit, the talk of the next stage |
 | `fix` | one line: the stage to resume, named explicitly |
 | `qa` | the talk of the next stage |
 
