@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.1 — 2026-12-01 · The guard asks only when a command can go around the gate
+
+- `templates/solo-guard.sh` reads the words of each command, not the full text. The body of a
+  heredoc is data, and a text in quotes is one word. In one project, 3250 Bash commands gave 186
+  questions before and 3 after; each of the 3 installs or changes the gate.
+- A command that only reads or runs a gate file passes (`ls .git/solo-qa`, `scripts/gate.sh`).
+  A command that can change one asks: a redirection, `rm`, `mv`, `chmod`, `sed -i`, a copy to it,
+  a script. The Bash check now also covers `scripts/gate.sh`, `.claude/settings*.json` and
+  `.claude/hooks/`.
+- `-n` asks only as a flag of `git commit`, `SOLO_GATE_SKIP` only as an assignment.
+  `git config core.hooksPath .githooks` passes. `-c core.hooksPath=…` passes in a temporary
+  folder (a demo repo). `git merge --no-verify` asks.
+- awk reads bytes (`LC_ALL=C`): a UTF-8 text does not stop it. When awk fails, the guard asks.
+- After an update, copy the template into each project: `.claude/hooks/solo-guard.sh`.
+
 ## 0.9.0 — 2026-11-30 · `/solo review` — another model checks the plan of Claude
 
 - New command `review` (`references/review.md`). In the talk of a stage, before «go», Codex reads

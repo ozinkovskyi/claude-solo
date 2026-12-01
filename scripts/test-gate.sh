@@ -90,6 +90,44 @@ echo x > "tests/тест-ü.test.js"
 ok "$("$L" changed S04 | grep -c 'тест-ü')" 1 "a non-ASCII file name is reported as is"
 "$L" clear S04 >/dev/null; rm -f zz.txt aa.txt "tests/тест-ü.test.js"
 
+echo "== guard: the words of a Bash command"
+ok "$(guard "$(bj 'ls .git/solo-qa; cat .git/solo-qa/*/files.sha | head')")" pass "guard: a read of the QA locks"
+ok "$(guard "$(bj "python3 - <<'EOF'
+s = 'git commit -n .git/solo-qa core.hooksPath=/dev/null SOLO_GATE_SKIP=1'
+EOF")")" pass "guard: the body of a heredoc is data"
+ok "$(guard "$(bj 'sed -n 1,5p docs/PLAN.md | grep -n commit')")" pass "guard: -n and commit in other commands"
+ok "$(guard "$(bj 'git commit -m "Fix the -n check of .githooks/" -m "Solo-Stage: S01"')")" pass "guard: -n in a commit message"
+ok "$(guard "$(bj 'git config core.hooksPath .githooks')")" pass "guard: the hooks path set to .githooks"
+ok "$(guard "$(bj 'cd "$(mktemp -d)" && git init -q && git -c core.hooksPath=/dev/null commit -qm x')")" pass "guard: a demo repo in a temp folder"
+ok "$(guard "$(bj 'scripts/gate.sh && .githooks/pre-commit; echo $?')")" pass "guard: a run of the gate"
+ok "$(guard "$(bj 'git commit -qnm x')")" ask "guard: -n in a flag cluster of git commit"
+ok "$(guard "$(bj 'git commit "--no-verify" -m x')")" ask "guard: --no-verify in quotes"
+ok "$(guard "$(bj 'git commit -m "Привет — тест" --no-verify')")" ask "guard: --no-verify after a UTF-8 message"
+ok "$(guard "$(bj 'SOLO_GATE_SKIP=1 git commit -m x')")" ask "guard: SOLO_GATE_SKIP"
+ok "$(guard "$(bj 'git -c core.hooksPath=/dev/null commit -m x')")" ask "guard: git -c core.hooksPath"
+ok "$(guard "$(bj 'git merge --no-verify side')")" ask "guard: git merge --no-verify"
+ok "$(guard "$(bj 'rm -rf .git/solo-qa/S02')")" ask "guard: a removal of a QA lock"
+ok "$(guard "$(bj "sed -i '' 's/run/#run/' scripts/gate.sh")")" ask "guard: sed -i on the gate"
+ok "$(guard "$(bj "cat > .githooks/pre-commit <<'EOF'
+exit 0
+EOF")")" ask "guard: a redirection into a git hook"
+ok "$(guard "$(bj 'echo "$(chmod -x .githooks/pre-commit)"')")" ask "guard: a command substitution in quotes"
+ok "$(guard "$(bj 'echo "a <<EOF b"
+git commit --no-verify -m x')")" ask "guard: a heredoc marker in quotes does not hide the next line"
+ok "$(guard "$(bj '# see <<EOF
+git commit -nm x')")" ask "guard: a heredoc marker in a comment does not hide the next line"
+ok "$(guard "$(bj "git commit -m \"\$(cat <<'EOF'
+Fix the -n and --no-verify checks of .githooks/
+EOF
+)\"")")" pass "guard: a heredoc in a command substitution in quotes is data"
+ok "$(guard "$(bj 'cat <<< "x"; git commit -m y')")" pass "guard: a here-string is not a heredoc"
+ok "$(guard "$(bj 'ls /tmp/x; git -c core.hooksPath=/dev/null commit -m x')")" ask "guard: a temporary path in another command"
+ok "$(guard "$(bj 'echo $TMPDIR; git config core.hooksPath /dev/null')")" ask "guard: TMPDIR in another command"
+ok "$(guard "$(bj 'cd /tmp/x && cd /Users/me/p && git config core.hooksPath /dev/null')")" ask "guard: the last cd is not temporary"
+ok "$(guard "$(bj 'git -C /tmp/demo -c core.hooksPath=/dev/null commit -m x')")" pass "guard: git -C a temporary folder"
+ok "$(guard "$(bj 'S=/private/tmp/x/scratchpad && cd $S/repo && git -c core.hooksPath=/dev/null commit -m x')")" pass "guard: cd to a variable of a temporary folder"
+ok "$(guard "$(bj 'd=$(mktemp -d) && git -C "$d" config core.hooksPath /dev/null')")" pass "guard: git -C a folder from mktemp"
+
 echo "== guard without jq (notebook)"
 P="$T/.nojq"; mkdir -p "$P"; for t in /usr/bin/sed /usr/bin/grep /usr/bin/git /usr/bin/cut /usr/bin/head /usr/bin/tr /bin/cat /usr/bin/basename; do ln -s "$t" "$P/"; done
 out="$(printf '%s' "{\"tool_name\":\"NotebookEdit\",\"tool_input\":{\"notebook_path\":\"$T/.githooks/x.ipynb\"}}" | PATH="$P" CLAUDE_PROJECT_DIR="$T" /bin/bash .claude/hooks/solo-guard.sh)"

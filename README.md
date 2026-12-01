@@ -10,7 +10,7 @@ No interviews, no option menus — and a git gate keeps a red commit out of your
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Cognitive ownership](https://img.shields.io/badge/cognitive-ownership-8250df)
-![Gate tests](https://img.shields.io/badge/gate%20tests-31%2F31-2ea44f)
+![Gate tests](https://img.shields.io/badge/gate%20tests-58%2F58-2ea44f)
 ![Writing: ASD-STE100](https://img.shields.io/badge/writing-ASD--STE100-1f6feb)
 
 </div>
@@ -119,7 +119,7 @@ Checks in code, not promises in a prompt. Before **every** commit, git runs `.gi
 3. **`scripts/gate.sh`** — format, lint, types, tests, build — must pass.
 
 A guard hook in Claude Code asks **you** before Claude tries `--no-verify`, skips the gate, edits
-the gate or touches a locked test. `scripts/test-gate.sh` runs 31 end-to-end checks of all this. Claude installs the gate in the
+the gate or touches a locked test. `scripts/test-gate.sh` runs 58 end-to-end checks of all this. Claude installs the gate in the
 first code stage; you can remove it from the card.
 
 ## Quick start

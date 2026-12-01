@@ -28,4 +28,7 @@ A project without the gate runs the `CLAUDE.md` commands before each commit inst
   wrote them; the working tree must equal the commit; `scripts/gate.sh` must pass.
 - The guard hook asks the owner before `--no-verify`, `SOLO_GATE_SKIP=1`, a change of the hooks
   path, an edit of the gate or of a locked QA test.
+- The guard reads the words of each command on the command line. It does not ask for a command
+  that only reads or runs a gate file, for the body of a heredoc, or for a text in quotes (a
+  commit message). Thus the usual work of a stage runs without a question.
 - A fresh clone has the gate files but not the hooks path → `git config core.hooksPath .githooks`.

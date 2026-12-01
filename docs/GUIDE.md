@@ -24,7 +24,7 @@ reason too. Path: `/sdd:survey`, then `/sdd:specify <slug> --depth=easy`, throug
 
 Install the agents with `~/.claude/skills/solo/scripts/install-agents.sh`, and again after a change
 to the skill. Without them, Claude runs the same role text in a general-purpose agent. After a
-change to the gate files, run `scripts/test-gate.sh` (31 end-to-end checks).
+change to the gate files, run `scripts/test-gate.sh` (58 end-to-end checks).
 
 ```text
 /solo idea A tool for my monthly expenses. Only for me, in the browser.
