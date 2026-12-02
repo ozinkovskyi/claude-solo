@@ -41,7 +41,7 @@ of the owner: `/solo designer audit the search dropdown`.
    your own opinion of the UI: the value is an independent read.
 4. **Post-check:** `../scripts/qa-lock.sh changed <Sxx>`. Undo each change of the designer by
    `roles.md` → «The designer post-check».
-5. **Verify** each item yourself. DESIGN: compare the design with the owner's words, `## Decisions`
+5. **Verify** each item yourself. DESIGN: compare the design with the owner's request, `## Decisions`
    and the code. AUDIT: open the page or the line of each finding. Drop the false items and name
    them.
 6. **Show:**

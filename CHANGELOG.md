@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 — 2026-12-02 · Structured prompts by default
+
+- New `references/structured-prompt.md`. Claude writes each dictated or typed text of the owner as a
+  structured prompt in ASD-STE100 English, shows it first, and works from it in the same reply.
+- `docs/IDEA.md`, `docs/PLAN.md` and the `Details` of a stage get the structured prompt, not the raw
+  text. In `docs/IDEA.md`, it replaces the quote and the 3–7 bullets.
+- It is on by default and needs no hook. When a hook of the user already wrote a structured prompt of
+  the same text, Claude uses that one. «Record it as I said it» keeps one text verbatim.
+- A verbatim quote in a file from solo ≤ 0.11 stays as it is.
+
 ## 0.11.0 — 2026-12-01 · `/solo designer` — the designer as a command
 
 - New command `designer` (`references/designer.md`): `/solo designer [design|audit] [focus]`.

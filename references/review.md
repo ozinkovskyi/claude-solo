@@ -2,7 +2,7 @@
 
 Runs only when the owner asks (`/solo review [focus]`, «review the plan with Codex»). Another
 model reads the plan that Claude showed in the talk of a stage: the card («What I will do»,
-«Done when»), a proposal, or a split. It checks the plan against the owner's words, the decisions
+«Done when»), a proposal, or a split. It checks the plan against the owner's request, the decisions
 and the code as it is now. The review changes no file. The owner decides what goes into the card.
 
 This command reviews a plan. The code review is different: «review this stage» after the build
@@ -36,7 +36,7 @@ This command reviews a plan. The code review is different: «review this stage»
    - Give the reviewer only the brief. Never add your own opinion of the plan: the value is an
      independent read.
 3. **Verify** each finding yourself. Open the file, the line of code, the decision or the owner's
-   words that it names. Drop the false findings and name them: the other model can be wrong too.
+   request that it names. Drop the false findings and name them: the other model can be wrong too.
 4. **Show** the verified findings as a numbered list, high ones first. Each has the change to the
    card that you recommend, in one line. `NO FINDINGS`, or no finding is true → say so in one line;
    the card stays.

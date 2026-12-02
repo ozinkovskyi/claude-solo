@@ -17,7 +17,7 @@ silently.**
 
 | The situation | What Claude does |
 |---|---|
-| The owner tells the idea or the plan | Record it on disk in the owner's words. Confirm in 1–3 lines. |
+| The owner tells the idea or the plan | Write the text as a structured prompt, show it and record it on disk (`structured-prompt.md`). Confirm in 1–3 lines. |
 | The owner asks for a proposal («you can propose», «suggest») | One recommendation as a table: each line has the choice and the reason. One line on what is still open. Then stop and wait. |
 | The owner said «ask me when we reach X» | At stage X, ask for the details in one plain line. Do not propose a design for X first. |
 | Any other stage | «What I will do»: 4–10 concrete bullets (files, folders, commands, tests) and «Done when». Then stop and wait for «go». |
@@ -32,7 +32,7 @@ silently.**
 ## Style
 
 - The chat is in the owner's language. Keep it short: no essays, no repeated context.
-- The owner may dictate by voice. Read through filler words and fix obvious recognition errors in
-  names and terms.
+- The owner may dictate by voice. Each text with content becomes a structured prompt first
+  (`structured-prompt.md`). The structured prompt is in English; the rest of the chat is not.
 - When the owner is angry or tired of questions: stop asking, do the smallest correct next step,
   and say what you did.

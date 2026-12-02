@@ -7,6 +7,7 @@ This page uses [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical En
 ## 1. One command, one reply
 
 - Each command reads the files on the disk first. The chat holds no state.
+- It writes your text as a structured prompt, shows it, and works from it.
 - It does its work. It asks a question only when the work cannot continue, in one plain line.
 - It reads again what it wrote and prints `Self-check: N/N`. It never hides a failure.
 - It prints the end block. Then, in the same reply, it shows the talk of the next stage.
@@ -35,9 +36,10 @@ solo ≤ 0.5 with checkboxes also works: `[ ]` = `todo`, `[~]` = `building`, `[x
 
 ## 3. The life of a project
 
-1. **`idea`** — You tell the idea. Claude records your words in `docs/IDEA.md` and asks nothing.
-2. **`plan`** — You tell the stages. Claude records them in `docs/PLAN.md` and writes at most 5
-   remarks. You accept a remark, or you ignore it. The talk of the first stage starts at once.
+1. **`idea`** — You tell the idea. Claude writes it as a structured prompt, records it in
+   `docs/IDEA.md` and asks nothing.
+2. **`plan`** — You tell the stages. Claude writes them as a structured prompt, records it in
+   `docs/PLAN.md` and writes at most 5 remarks. You accept a remark, or you ignore it. The talk of the first stage starts at once.
 3. **`stage`** — one stage in each run (section 4). The first code stage prepares the project and
    the gate. The idea and the plan go into the commit of the first stage.
 4. **The plan is done** — Claude asks for the next stages. `plan` adds them with the next ids.
@@ -92,7 +94,7 @@ the build, or at the verify step when the code looks complete.
 
 | You decide | Claude decides, and tells you |
 |---|---|
-| The idea, the stages, their order and their titles | The id and the `Talk` mode of each stage, from your words |
+| The idea, the stages, their order and their titles | The structured prompt of your text; the id and the `Talk` mode of each stage, from your words |
 | The details of each stage, when it starts | Small details with an obvious default, in the card |
 | «go», or a change to the card | The next step, from the disk |
 | To accept or to change a proposal, for example the stack | To stop after 3 failed attempts |
@@ -107,4 +109,5 @@ the build, or at the verify step when the code looks complete.
 - When Claude Code asks «solo guard: …», approve only what you asked for.
 - After a fresh clone, run `git config core.hooksPath .githooks`. Without it, the gate is off.
 - The skill does not push. You push.
-- Write or dictate in your language. The chat is in your language; the files are in ASD-STE100 English.
+- Write or dictate in your language. The chat is in your language. The structured prompts and the
+  files are in ASD-STE100 English.

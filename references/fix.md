@@ -1,7 +1,8 @@
 # Utility: fix — a bug, fast and pinned
 
 `/solo fix <what is broken>`. Works at any point. The only gate is a git repo. No talk before it:
-the owner already said what to fix.
+the owner already said what to fix. Write a long or dictated text as a structured prompt first
+(`structured-prompt.md`).
 
 1. **Reproduce.** Find the shortest way to see the bug: a command, a request, a test. Cannot
    reproduce → ask the owner for the steps in one plain line; still cannot → stop and report.

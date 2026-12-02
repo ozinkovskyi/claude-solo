@@ -18,8 +18,9 @@ stage. The owner designs; Claude builds what the owner accepted.
    next stages in one plain line (→ `plan`, append mode).
 2. **Talk.** Set the status to `talk` (no commit). Then, by the `Talk` column:
    - **`ask the owner`**, no details on disk yet → ask for the details in one plain line, for
-     example «Tell me how you see the core engine.» Stop. When the owner answers: record the words
-     under `### Sxx` → `Details` (a verbatim quote plus short STE bullets), then show the card below.
+     example «Tell me how you see the core engine.» Stop. When the owner answers: write the
+     answer as a structured prompt (`structured-prompt.md`), record it under `### Sxx` → `Details`,
+     then show the card below.
    - **`Claude proposes`** → one recommendation as a table: each line has the choice and the
      reason (`talk.md`). One line on what stays open for a later stage. Stop. When the owner
      accepts: record it in `## Decisions`. A stage that is only a decision (for example the stack)
@@ -40,8 +41,8 @@ stage. The owner designs; Claude builds what the owner accepted.
    Do not wait when the owner already said «go» for this stage, or said «build the next stages
    without a talk».
 3. **Go.** The owner says «go» / «делай» / «ок» → set the status to `building` and write
-   `Done when` into the stage section. Any other answer → apply it, show only the changed lines of
-   the card, and wait again.
+   `Done when` into the stage section. Any other answer → apply it (a long answer:
+   through its structured prompt), show only the changed lines of the card, and wait again.
 4. **Build** — you are the developer.
    - Follow `CLAUDE.md` and the existing code. Read only the code that the stage touches.
    - Design by `solid.md`: one responsibility for each module; external services, the clock and

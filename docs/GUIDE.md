@@ -5,8 +5,8 @@
 This guide uses [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English.
 
 `/solo` is a Claude Code skill for a new project that you build alone. You are the **owner and
-the architect**: you tell the idea, the plan and the details of each stage. Claude records your
-words, writes remarks on the plan, makes a proposal when you ask, and builds. There are no
+the architect**: you tell the idea, the plan and the details of each stage. Claude writes
+your text as a structured prompt and records it, writes remarks on the plan, makes a proposal when you ask, and builds. There are no
 interviews and no option menus. The state is on the disk, and each stage has one commit.
 
 **SDD.** For a risky stage, Claude recommends the `sdd:*` skills in one line. A risky stage changes
@@ -40,16 +40,23 @@ yet → the text is the idea; no plan yet → the plan; otherwise → your answe
 
 ## 2. The commands
 
+**Your text first becomes a structured prompt.** You dictate or type, in any language. Claude writes
+the text again in English: `Goal`, `Context`, `Tasks`, `Constraints`, `Done when`, `Unclear`. It
+removes the repetitions and the recognition errors. It adds nothing and drops nothing. Claude shows
+the structured prompt first, works from it in the same reply, and records it in the files. The raw
+text goes into no file. It is on by default: there is nothing to install. Wrong → tell Claude, and it
+changes the chat and the file. To keep your own words, say «record it as I said it». A short reply
+(«go», «take 1 and 3») gets no structured prompt.
+
 ### `/solo idea <text>`
 
-Claude puts your text in a quote in `docs/IDEA.md`, in your language, without filler words. Under
-the quote, it writes 3–7 bullets from your words only. It asks no questions and adds nothing: no
-outcomes, no assumptions, no stack. It tells you in 1–3 lines how it understood the idea. No git
+Claude writes your idea as a structured prompt and puts it into `docs/IDEA.md`. It asks no questions
+and adds nothing: no outcomes, no assumptions, no stack. It tells you in 1–3 lines how it understood the idea. No git
 repo → Claude runs `git init`. A second `/solo idea` adds to the file.
 
 ### `/solo plan <stages>`
 
-Claude puts your text in a quote in `docs/PLAN.md`. It writes one row for each stage, in your
+Claude writes your plan as a structured prompt and puts it into `docs/PLAN.md`. It writes one row for each stage, in your
 order: `Id` (`S01`, …), `Stage`, `Talk` (section 3), `Status` = `todo`. It does not split, merge,
 reorder or add stages. It writes at most 5 remarks. Each names a gap, a wrong order, a large stage,
 a later decision that changes an earlier stage, or an early risk. You accept a remark → Claude
@@ -80,7 +87,7 @@ records it in `## Decisions` and commits only `docs/PLAN.md`.
 ### `/solo review [focus]`
 
 It runs only when you ask, in the talk of a stage, before «go». Codex reads the card of Claude
-(«What I will do», «Done when»), a proposal or a split. It checks the plan against your words, the
+(«What I will do», «Done when»), a proposal or a split. It checks the plan against your request, the
 `Details`, `## Decisions`, `CLAUDE.md` and the code as it is now. Without Codex, `solo-reviewer`
 does it. The text after `review` is the focus: `/solo review check the SSE route`. Claude verifies
 each finding, names the false ones, and shows a numbered list with a change to the card for each.
@@ -126,7 +133,7 @@ and medium findings go to `## Later`; low ones are dropped. Claude also checks t
 
 | Your words in the plan | `Talk` | What Claude does when the stage starts |
 |---|---|---|
-| «ask me», «I will tell you the details» | `ask the owner` | asks for the details in one plain line, records your answer under `Details`, then shows the card |
+| «ask me», «I will tell you the details» | `ask the owner` | asks for the details in one plain line, records the structured prompt of your answer under `Details`, then shows the card |
 | «you can propose», «suggest» | `Claude proposes` | shows one proposal: a table with a choice and a reason on each line, and one line on what stays open |
 | any other words | `—` | shows the card |
 
@@ -146,8 +153,8 @@ A proposal is always one recommendation, never a menu. Claude does not ask about
 
 | File | What it holds | Who changes it |
 |---|---|---|
-| `docs/IDEA.md` | your idea: a quote and 3–7 bullets | `idea`; `stage` when reality contradicts it |
-| `docs/PLAN.md` | the stages table, `## Review`, `## Stages`, `## Decisions`, `## Later` | `plan`, `stage`, `fix`, `qa` |
+| `docs/IDEA.md` | your idea as a structured prompt | `idea`; `stage` when reality contradicts it |
+| `docs/PLAN.md` | the structured prompts of your plan, the stages table, `## Review`, `## Stages`, `## Decisions`, `## Later` | `plan`, `stage`, `fix`, `qa` |
 | `CLAUDE.md` | the commands, the structure, the conventions (`Tests:`) | the first code stage; `stage`, `qa` |
 | `scripts/gate.sh` | each check that must pass before a commit | the first code stage; you |
 | `.githooks/`, `.claude/hooks/solo-guard.sh`, `.claude/settings.json` | the git hooks and the guard | the first code stage |
@@ -224,7 +231,8 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 | `/solo tidy`, `tidy:` commits (solo ≤ 0.7) | `tidy` is an alias of `qa`; `qa` counts a `tidy:` commit as a review |
 | the frontmatter keys `tidy_every`, `review_with`, `roles` | not used: ask for a review, a role or a reviewer in words |
 | the sizes `S` / `M`, the 🔴 mark, roles by risk | not used: roles run only when you ask; risky code still gets the test first |
-| question rounds, option menus, assumption checks | removed: Claude records your words and shows one card |
+| question rounds, option menus, assumption checks | removed: Claude records your request and shows one card |
+| a verbatim quote in `docs/IDEA.md` or `docs/PLAN.md` (solo ≤ 0.11) | stays as it is; a new text becomes a structured prompt |
 
 ## 8. Problems and what to do
 
@@ -244,8 +252,8 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 ## 9. Cheat sheet
 
 ```text
-/solo idea <text>     record the idea, no questions             → tell the plan
-/solo plan <stages>   record your stages, at most 5 remarks     → the talk of S01
+/solo idea <text>     record it as a structured prompt          → tell the plan
+/solo plan <stages>   a structured prompt, at most 5 remarks    → the talk of S01
 /solo stage [Sxx]     talk → «go» → build, run, commit          → the talk of the next stage
 /solo review [focus]  Codex checks the card before «go»          → take findings, or «go»
 /solo designer        UX/UI: a design before «go», or an audit  → «go», or the findings to fix

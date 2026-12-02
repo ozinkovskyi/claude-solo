@@ -1,6 +1,9 @@
 # <Project name> — idea
 
-> <the owner's words, verbatim, in the owner's language>
+> - **Goal** — <one sentence: what the product is, and for whom>
+> - **Context** — <only what the owner said>
+> - **Tasks**
+>   1. <what it does now>
+> - **Constraints** — <what it does not do now>
 
-- <3–7 short STE bullets: only what the owner said — what it is, for whom, what it does now, what
-  it does not do now>
+<!-- The structured prompt of the owner's text, in STE. Omit an empty section. -->

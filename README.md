@@ -4,7 +4,8 @@
 
 **Build a new product alone with Claude Code. You design it; Claude builds it.**
 
-You tell the idea and the plan. Before each stage, Claude says what it will do and waits for your «go».
+You dictate or type the idea and the plan; Claude records them as structured prompts.
+Before each stage, Claude says what it will do and waits for your «go».
 No interviews, no option menus — and a git gate keeps a red commit out of your history.
 
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
@@ -26,7 +27,7 @@ person:
 
 | Solo keeps | Solo drops |
 |---|---|
-| Your idea and your plan, on disk, in your own words | Interviews, question rounds, «which assumptions are wrong?» |
+| Your idea and your plan, on disk, as structured prompts of what you said | Interviews, question rounds, «which assumptions are wrong?» |
 | A short talk before each stage: «What I will do» → your «go» | Option menus to pick from |
 | One recommendation when you ask for a proposal | A plan that the tool writes for you |
 | State on disk, so `/clear` and restarts lose nothing | Long chat sessions that drift |
@@ -44,7 +45,7 @@ before Claude builds it.
 
 | How Solo keeps you the owner | What it does |
 |---|---|
-| **Your words first** | The idea and the plan are recorded as you said them. Claude adds nothing. |
+| **Your request first** | You dictate or type; Claude writes it as a structured prompt, shows it and records it. Claude adds nothing and drops nothing. |
 | **You write the plan** | You name the stages and their order. Claude reviews the plan in at most 5 short remarks; you decide. |
 | **A talk before each stage** | Claude shows the files, the commands and the tests it will write, and «Done when». You say «go» or change it. |
 | **Details when the stage starts** | Say «ask me when we reach X» — Claude asks at X, not before. |
@@ -62,14 +63,19 @@ idea → plan (yours) → review → [talk → go → build] → [talk → go �
 
 | Command | What happens | You get |
 |---|---|---|
-| `/solo idea <text>` | Claude records your idea — no questions | `docs/IDEA.md` |
-| `/solo plan <stages>` | Claude records your stages, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
+| `/solo idea <text>` | Claude writes your idea as a structured prompt and records it — no questions | `docs/IDEA.md` |
+| `/solo plan <stages>` | Claude writes your stages as a structured prompt, records them, reviews them, starts the talk of the first stage | `docs/PLAN.md` |
 | `/solo stage` | the talk before the stage; on «go» Claude builds it, runs it, commits | code + one commit |
-| `/solo review [focus]` | before «go», when you ask: Codex (another model) checks the card of Claude against your words, the decisions and the code | verified findings; you take the ones you want |
+| `/solo review [focus]` | before «go», when you ask: Codex (another model) checks the card of Claude against your request, the decisions and the code | verified findings; you take the ones you want |
 | `/solo designer [design\|audit] [focus]` | when you ask: a UX/UI designer agent gives one design for the stage before «go», or uses the built stage or the whole product in a browser like a new user | a better card, or verified UX findings; you say what to fix |
 | `/solo fix <bug>` | reproduce, pin with a test, minimal fix | a fix + its test |
 | `/solo qa` | when you ask: a review by Codex (another model) or a Claude agent, then cleanup | fixes + one commit |
 | `/solo` | reads the disk and runs the next step | — |
+
+**Structured prompts, by default.** Dictation is loose: repetitions, false starts, recognition errors.
+Before any work, Claude writes your text as a structured prompt in English (goal, context, tasks,
+constraints, done when) and shows it. `docs/IDEA.md` and `docs/PLAN.md` get the structured prompt, not
+the raw dictation. To keep your own words, say «record it as I said it».
 
 You can also type plain text after `/solo`: with no idea on disk it is the idea; with no plan it is
 the plan; after that it is your answer in the current talk.
@@ -78,9 +84,9 @@ the plan; after that it is your answer in the current talk.
 
 ```text
 you:    /solo idea A local tool that shows an existing codebase as a tree of features
-claude: recorded in docs/IDEA.md. Tell the plan: the stages in order.
+claude: Structured prompt: <goal, tasks> — recorded in docs/IDEA.md. Tell the plan: the stages in order.
 you:    1) stack — you can propose  2) init  3) core engine — ask me when we get there
-claude: recorded in docs/PLAN.md. Review: 2 remarks. S01 — my stack proposal: <table>
+claude: Structured prompt: <goal, 3 tasks> — recorded in docs/PLAN.md. Review: 2 remarks. S01 — my stack proposal: <table>
 you:    ok, fix the stack, go to init
 claude: S01 done. S02 — What I will do: <8 bullets> · Done when: <2 checks>. Say "go".
 you:    go
@@ -110,7 +116,7 @@ agents join **only when you ask** in words:
 | «QA on this stage» | `solo-qa` (TESTS) | writes acceptance tests **before** the code; they are locked | new test files only |
 | «check it like a user» | `solo-qa` (RUN) | uses the finished stage with edge cases | nothing |
 | `/solo designer` (after the build, or no open stage), «check the UX» | `solo-designer` (AUDIT) | uses the app in a browser like a new user, at desktop and phone width; at most 10 UX/UI findings, the largest harm to the user first | nothing |
-| `/solo review` | Codex CLI, or `solo-reviewer` | reads the card of Claude before «go», against your words, the decisions and the code | nothing |
+| `/solo review` | Codex CLI, or `solo-reviewer` | reads the card of Claude before «go», against your request, the decisions and the code | nothing |
 | «review this stage», `/solo qa` | Codex CLI, or `solo-reviewer` | reads the diff against your idea and the stage | nothing |
 
 ## The gate

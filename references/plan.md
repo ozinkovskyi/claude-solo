@@ -13,11 +13,13 @@ reviews it, and starts the talk of the first stage.
 
 ## Protocol
 
-1. **Record the words.** Put the owner's text in the quote block, verbatim.
+1. **Structured prompt.** Write the owner's text as a structured prompt (`structured-prompt.md`).
+   Record it in a quote block above the stages table, with the ids of its stages. The raw text does
+   not go into the file.
 2. **The stages table.** One row for each stage that the owner named, in the owner's order:
    - `Id`: `S01`, `S02`, … (append mode continues the numbers).
    - `Stage`: the owner's title, in short STE English.
-   - `Talk` — from the owner's words:
+   - `Talk` — from the owner's talk words:
      - `ask the owner` — the owner said «ask me», «I will tell you the details» or similar;
      - `Claude proposes` — the owner said «you can propose», «suggest» or similar;
      - `—` — otherwise: Claude shows «What I will do».
@@ -32,8 +34,9 @@ reviews it, and starts the talk of the first stage.
    No questions. No rewritten plan. Nothing to say → «No remarks.» Write the remarks in the chat
    (owner's language) and in `## Review` of the file (STE). The owner decides; when the owner
    accepts a remark, change the table.
-4. **Self-check (4)** — re-read the file: (1) the file is at `docs/PLAN.md`; (2) the quote holds
-   the owner's words; (3) every stage has an id, a title, a talk mode and a status; (4) no stage
+4. **Self-check (4)** — re-read the file: (1) the file is at `docs/PLAN.md`; (2) the quote block
+   holds the structured prompt that the chat shows, and nothing that the owner said is missing;
+   (3) every stage has an id, a title, a talk mode and a status; (4) no stage
    is there that the owner did not name. Fix ≤ 2 cycles.
 5. **No commit.** The plan goes into the commit of the first stage.
 6. **Start the first stage** in the same reply: Read `stage.md` and run its step 2 (the talk) for

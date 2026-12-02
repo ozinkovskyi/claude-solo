@@ -2,7 +2,16 @@
 
 The owner's plan. The owner gives the details of each stage when it starts.
 
-> <the owner's words, verbatim, in the owner's language>
+> **S01–S03**
+>
+> - **Goal** — <one sentence: what the owner wants at the end>
+> - **Context** — <only what the owner said>
+> - **Tasks**
+>   1. <one task for each stage, in the owner's order, with the talk words>
+> - **Constraints** — <what Claude must not do or change>
+
+<!-- The structured prompt of the owner's text, in STE. Omit an empty section. One quote block for
+     each text. -->
 
 | Id | Stage | Talk | Status |
 |---|---|---|---|
@@ -22,7 +31,7 @@ shows «What I will do». Status: `todo` · `talk` · `building` · `done`.
 <!-- One section for each stage that has details, a Done when or a result. -->
 ### S01 — <title>
 
-- Details: <the owner's words for this stage>
+- Details: <the structured prompt of the owner's details for this stage>
 - Done when: <a check a person can see when they run it>
 - Result: <what was built> — `<short-sha>`
 
