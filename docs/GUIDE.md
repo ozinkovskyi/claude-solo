@@ -7,7 +7,8 @@ This guide uses [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical E
 `/solo` is a Claude Code skill for a new project that you build alone. You are the **owner and
 the architect**: you tell the idea, the plan and the details of each stage. Claude writes
 your text as a structured prompt and records it, writes remarks on the plan, makes a proposal when you ask, and builds. There are no
-interviews and no option menus. The state is on the disk, and each stage has one commit.
+interviews and no option menus. The state is on the disk. Each stage is one turn of the loop: you
+decide at «go», then a fresh agent builds the stage and a fresh agent fixes the findings of the QA.
 
 **SDD.** For a risky stage, Claude recommends the `sdd:*` skills in one line. A risky stage changes
 the schema of real user data, adds or breaks a public API, or moves money. A second developer is a
@@ -18,8 +19,8 @@ reason too. Path: `/sdd:survey`, then `/sdd:specify <slug> --depth=easy`, throug
 | What | Why | Check |
 |---|---|---|
 | Claude Code, git | run the skill; keep the state and the history | `claude --version`, `git --version` |
-| The role agents (optional) | architect, designer, QA, reviewer — only when you ask | `ls ~/.claude/agents/solo-*` |
-| Codex CLI, `jq` (optional) | a review of the plan or the code by another model; an exact parse in the guard | `codex login status`, `jq --version` |
+| The agents | `solo-developer` builds and fixes in the loop; architect, designer, QA, reviewer — when you ask | `ls ~/.claude/agents/solo-*` |
+| Codex CLI (recommended), `jq` (optional) | the review of each card and each stage by another model; an exact parse in the guard | `codex login status`, `jq --version` |
 | Playwright or Claude in Chrome (optional) | browser checks in a stage; the UX audit of the designer | — |
 
 Install the agents with `~/.claude/skills/solo/scripts/install-agents.sh`, and again after a change
@@ -63,19 +64,29 @@ a later decision that changes an earlier stage, or an early risk. You accept a r
 changes the table. Then the talk of the first stage starts. A second `/solo plan` keeps each stage
 and its status, and adds or changes the stages that you name.
 
-### `/solo stage [Sxx]`
+### `/solo stage [Sxx]` — the loop
 
 Without an id, Claude takes the stage in progress, or the first `todo` stage.
-1. **Talk** — the status becomes `talk`. Claude talks by the `Talk` mode (section 3) and stops.
-2. **Go** — you say «go», and the status becomes `building`. Any other answer changes the card.
-3. **Build** — by `CLAUDE.md`, SOLID at solo scale and self-descriptive names and folders. Auth,
-   money, data loss and security get the test first. New ideas go to `## Later`, not into the stage.
-4. **Verify** — the gate (or the `CLAUDE.md` commands) is green, **and** Claude starts the app and
-   checks each «Done when» item. Red after 3 honest attempts → Claude stops, tells you, and waits.
-5. **Record** — the status becomes `done`, with a `Result` line. A choice that is hard to reverse
-   gets a line in `## Decisions`. New commands go into `CLAUDE.md`.
-6. **Commit** — `stage(Sxx): <title>` with the trailer `Solo-Stage: Sxx`. Then the end block and
-   the talk of the next stage, in the same reply. The first commit also holds the idea and the plan.
+1. **Talk** — the status becomes `talk`. Claude talks by the `Talk` mode (section 3).
+2. **Review of the card** — in the same reply, Codex (else `solo-reviewer`) reads the card. Claude
+   verifies each finding and recommends «now» (into the card) or «later» (into `## Later`). Then it
+   stops. This is the only wait of the loop.
+3. **Go** — you say «go»: Claude takes its recommendations, writes the full card into the stage
+   section (`Plan`, `Done when`, `Review`), and the status becomes `building`. «take 2 now» or
+   «defer 1» changes a recommendation. Any other answer changes the card.
+4. **Build, in a fresh agent** — `solo-developer` reads the disk and builds by `CLAUDE.md`, SOLID at
+   solo scale and self-descriptive names and folders. Auth, money, data loss and security get the
+   test first. The gate is green, **and** the agent starts the app and checks each «Done when» item.
+   The status becomes `done`, with a `Result` line. Commit: `stage(Sxx): <title>` with the trailer
+   `Solo-Stage: Sxx`.
+5. **QA, in a fresh agent** — Codex reviews the commits of the stage. A new `solo-developer`
+   verifies each finding: it fixes the true ones, puts the large ones in `## Later` and drops the
+   false ones. Commit: `qa: <summary>`, with a `QA` line in the stage section.
+6. **Next** — the end block, then the talk of the next stage and its review, in the same reply.
+
+An agent that is red after 3 honest attempts, or that needs your decision, stops with
+`RESULT: BLOCKED`. The loop stops, and Claude tells you why. `/solo` continues the loop from the
+disk after a `/clear` or a restart.
 
 **The first code stage** (no app code yet) prepares the project and has no feature work. Its card
 has the official generator, the folder architecture by feature, a formatter, a linter, a test
@@ -86,14 +97,20 @@ records it in `## Decisions` and commits only `docs/PLAN.md`.
 
 ### `/solo review [focus]`
 
-It runs only when you ask, in the talk of a stage, before «go». Codex reads the card of Claude
+It runs in each talk, after the card. Run it again when you changed the card. Codex reads the card of Claude
 («What I will do», «Done when»), a proposal or a split. It checks the plan against your request, the
 `Details`, `## Decisions`, `CLAUDE.md` and the code as it is now. Without Codex, `solo-reviewer`
 does it. The text after `review` is the focus: `/solo review check the SSE route`. Claude verifies
-each finding, names the false ones, and shows a numbered list with a change to the card for each.
-You say what to take: «take 1 and 3», «all», or «go» for the card as it is. The review changes no
-file and makes no commit. The stage stays in `talk`. For a stage in `building`, `/solo review`
+each finding, names the false ones, and shows a numbered list with a change to the card and «now»
+or «later» for each. «go» takes the recommendations; «take 3 now», «defer 1» change them. The review
+changes no file and makes no commit. The stage stays in `talk`. For a stage in `building`, `/solo review`
 reviews the code of the stage instead (`--uncommitted`).
+
+### `/solo build [Sxx]`
+
+The build alone, without the QA and the next talk. A stage in `talk` → the command is your «go».
+A fresh `solo-developer` builds the accepted card and commits it. Then the loop stops. `/solo` then
+runs the QA of the stage.
 
 ### `/solo designer [design|audit] [focus]`
 
@@ -121,8 +138,9 @@ A gap in a «Done when» gets a new line `(added by fix)`. Commit: `fix: <short>
 
 ### `/solo qa`
 
-It runs only when you ask. It is not the QA role («QA on this stage»): the role tests one stage.
-After 4 stages, the end block offers it in one line. The range starts after the newest `qa:` or
+In the loop, the QA runs after each stage, without you (`/solo stage`, step 5). `/solo qa` runs it on
+request, and you select the fixes. It is not the QA role («QA on this stage»): the role tests one
+stage. The range starts after the newest `qa:` or
 `tidy:` commit, or after the first commit. Codex reviews the range when it is installed, else
 `solo-reviewer`. Claude verifies each finding, names the false ones, and shows a numbered list
 with a fix for each. You say what to fix: «fix 1 and 3», «all high». Unfixed high
@@ -143,9 +161,10 @@ and medium findings go to `## Later`; low ones are dropped. Claude also checks t
   an obvious default are decided here. You can change them.
 - «Done when» — 1–3 checks that a person can see when they run the app.
 - A stage larger than about 3 hours: Claude says so and shows the split into commits.
-- The last line: «Say "go", or tell me what to change.»
+- The review of the card by Codex, with «now» or «later» for each finding.
+- The last line: «Say "go" — I take my recommendation. Or tell me what to change.»
 
-«go», «делай», «ок» or «yes» starts the build. Any other text is a change: Claude applies it,
+«go», «делай», «ок» or «yes» takes the recommendations and starts the loop. Any other text is a change: Claude applies it,
 shows the changed lines and waits again. «Build the next stages without a talk» removes the wait.
 A proposal is always one recommendation, never a menu. Claude does not ask about a later stage.
 
@@ -154,7 +173,7 @@ A proposal is always one recommendation, never a menu. Claude does not ask about
 | File | What it holds | Who changes it |
 |---|---|---|
 | `docs/IDEA.md` | your idea as a structured prompt | `idea`; `stage` when reality contradicts it |
-| `docs/PLAN.md` | the structured prompts of your plan, the stages table, `## Review`, `## Stages`, `## Decisions`, `## Later` | `plan`, `stage`, `fix`, `qa` |
+| `docs/PLAN.md` | the structured prompts of your plan, the stages table, `## Review`, `## Stages` (each with `Plan`, `Done when`, `Review`, `Result`, `QA`), `## Decisions`, `## Later` | `plan`, `stage`, `build`, `fix`, `qa` |
 | `CLAUDE.md` | the commands, the structure, the conventions (`Tests:`) | the first code stage; `stage`, `qa` |
 | `scripts/gate.sh` | each check that must pass before a commit | the first code stage; you |
 | `.githooks/`, `.claude/hooks/solo-guard.sh`, `.claude/settings.json` | the git hooks and the guard | the first code stage |
@@ -193,18 +212,20 @@ gate blocks, Claude fixes the cause. It asks for a bypass only when you want one
 - A fresh clone has no hooks path: run `git config core.hooksPath .githooks`.
 - Limits: the guard reads only the command text, and you can always run `git commit --no-verify`.
 
-## 6. Roles on request
+## 6. Roles
 
-The role agents run only when you ask in words. They prepare and check; they never decide.
+In the loop, `solo-developer` builds and fixes, and the reviewer reads each card and each stage.
+The other role agents run only when you ask in words. They prepare and check; they never decide.
+In the loop, a role that you asked for runs from your session: an agent cannot start an agent.
 
 | You say | What runs | When |
 |---|---|---|
 | «research X», «architect: look at Y» | `solo-architect` (no write tools) | before the card; Claude writes one proposal from its output |
 | `/solo designer`, «designer» (a stage in `talk`) | `solo-designer`, DESIGN mode (it changes no file) | before the card; Claude writes the card from its design |
 | «QA on this stage», «tests first» | `solo-qa`, TESTS mode | after «go», before the build |
-| «check it like a user» | `solo-qa`, RUN mode (it changes no file) | after the build, before the commit |
+| «check it like a user» | `solo-qa`, RUN mode (it changes no file) | after the build; in the loop, its findings go to the QA |
 | `/solo designer` (after the build, or no open stage), «check the UX» | `solo-designer`, AUDIT mode (it changes no file) | after the build, before the commit; or at any time |
-| «review this stage» | the code reviewer, on the uncommitted changes | after the build, before the commit |
+| «review this stage» | the code reviewer, on the uncommitted changes | outside the loop, after the build; the loop reviews each stage anyway |
 
 - **QA tests first:** at most 8 tests (12 for auth, money, data loss or security), and no code.
   Claude undoes (or shows you) each QA change outside the test paths, and shows you the `Needs a
@@ -246,7 +267,8 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 | Claude Code asks «solo guard: …» | Claude wants to bypass or change the gate. Approve only what you asked for. |
 | The gate or the guard never runs | `git config core.hooksPath` must show `.githooks`. The hook files must be executable. `/hooks` must list the guard; restart Claude Code. |
 | The agents ran as general-purpose | Run `scripts/install-agents.sh`. If they still do not show, restart Claude Code. |
-| A stage stays red after 3 attempts | Stay in the session. Tell Claude what to do: split the stage, change the approach, or examine it yourself. |
+| A stage stays red after 3 attempts | The agent reports `RESULT: BLOCKED`, and the loop stops. Tell Claude what to do: split the stage, change the approach, or examine it yourself. Then `/solo` continues. |
+| The loop waits for a permission | Claude Code asks for each command that your permission mode does not allow. Allow the usual commands of the build (for example, with `/permissions`), or use auto mode. |
 | Codex is not used | Run `codex login status`. Until Codex works, Claude uses `solo-reviewer`. |
 
 ## 9. Cheat sheet
@@ -254,13 +276,14 @@ A project from solo ≤ 0.5 continues to work. Run `scripts/install-agents.sh` a
 ```text
 /solo idea <text>     record it as a structured prompt          → tell the plan
 /solo plan <stages>   a structured prompt, at most 5 remarks    → the talk of S01
-/solo stage [Sxx]     talk → «go» → build, run, commit          → the talk of the next stage
-/solo review [focus]  Codex checks the card before «go»          → take findings, or «go»
+/solo stage [Sxx]     the loop: card + Codex → «go» → build → QA → the talk of the next stage
+/solo review [focus]  Codex checks the card again                → «go», or change now / later
+/solo build [Sxx]     the build alone, in a fresh agent          → /solo runs the QA
 /solo designer        UX/UI: a design before «go», or an audit  → «go», or the findings to fix
 /solo fix <bug>       reproduce, pin with a test, minimal fix   → the stage to resume
-/solo qa              code review by another model, cleanup     → the talk of the next stage
+/solo qa              QA on request: you select the fixes       → the talk of the next stage
 /solo                 the next step, from the disk
 
 Talk: ask the owner → you give the details · Claude proposes → one proposal · — → the card
-Roles, code review, qa: only when you ask · «go» starts the build · never bypass the gate
+«go» starts the loop · roles only when you ask · never bypass the gate
 ```

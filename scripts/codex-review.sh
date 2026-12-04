@@ -2,6 +2,7 @@
 # Cross-model review with Codex CLI, read-only. Run it from inside the project repo.
 #
 #   codex-review.sh --base <rev>  [--focus "<text>"]   review the commits <rev>..HEAD (qa)
+#   codex-review.sh --base root   [--focus "<text>"]   review all of the commits, the first commit too
 #   codex-review.sh --uncommitted [--focus "<text>"]   review the uncommitted changes (one stage)
 #   codex-review.sh --plan <file> [--focus "<text>"]   review the plan of a stage before «go» (review)
 #   add --print-brief to print the brief only (for the Claude reviewer) and run nothing
@@ -21,10 +22,14 @@ while [ "$#" -gt 0 ]; do
     *) echo "codex-review: unknown argument: $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$mode" ] || { sed -n '2,10p' "$0" >&2; exit 2; }
+[ -n "$mode" ] || { sed -n '2,11p' "$0" >&2; exit 2; }
 
 root="$(git rev-parse --show-toplevel)"
-if [ "$mode" = base ]; then
+if [ "$mode" = base ] && [ "$base" = root ]; then
+  # No earlier review: the range starts at the empty tree, so the first commit is in it.
+  empty="$(git -C "$root" hash-object -t tree /dev/null)"
+  scope="Range: all of the commits up to HEAD, the first commit too. Run \`git log --oneline HEAD\` and \`git diff $empty HEAD\`."
+elif [ "$mode" = base ]; then
   # A commit hash only: a raw ref could break the sed replacement below.
   base="$(git -C "$root" rev-parse --verify --quiet "$base^{commit}")" \
     || { echo "codex-review: unknown revision" >&2; exit 2; }

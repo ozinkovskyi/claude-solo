@@ -1,7 +1,8 @@
-# Command: stage — talk, then build one stage
+# Command: stage — the talk and the review, then the loop
 
-One stage per run: select → talk → «go» → build → verify → record → commit → the talk of the next
-stage. The owner designs; Claude builds what the owner accepted.
+One stage in each run of the loop: select → talk → the review of the card → «go» → build (a fresh
+agent) → QA and fix (a fresh agent) → the talk of the next stage. The owner designs and decides
+at «go»; Claude builds what the owner accepted. This file is the talk. `loop.md` runs the rest.
 
 ## Gate
 
@@ -20,76 +21,70 @@ stage. The owner designs; Claude builds what the owner accepted.
    - **`ask the owner`**, no details on disk yet → ask for the details in one plain line, for
      example «Tell me how you see the core engine.» Stop. When the owner answers: write the
      answer as a structured prompt (`structured-prompt.md`), record it under `### Sxx` → `Details`,
-     then show the card below.
+     then show the card and its review.
    - **`Claude proposes`** → one recommendation as a table: each line has the choice and the
-     reason (`talk.md`). One line on what stays open for a later stage. Stop. When the owner
-     accepts: record it in `## Decisions`. A stage that is only a decision (for example the stack)
-     is now `done` — go to step 8. A stage that also builds code → show the card next, and wait
-     for «go» (unless the owner said «go» with the acceptance).
-   - **`—`** → the card. Stop.
+     reason (`talk.md`). One line on what stays open for a later stage. Then its review. Stop.
+     When the owner accepts: record it in `## Decisions`. A stage that is only a decision (for
+     example the stack) is now `done` — see step 3. A stage that also builds code → show the card
+     and its review next, and wait for «go».
+   - **`—`** → the card and its review. Stop.
 
    **The card** — in the owner's language:
    - «What I will do»: 4–10 concrete bullets — the files and folders, the commands, the tests.
      Small details with a sane default are decided here; the owner can change them.
    - «Done when»: 1–3 checks a person can see when they run it.
-   - A stage that changes what a user sees or does → one line before the last line: «A UX/UI
-     designer is available: `/solo designer`.» Never run the designer without the owner.
+   - A stage that changes what a user sees or does → one line: «A UX/UI designer is available:
+     `/solo designer`.» Never run the designer without the owner.
    - A stage larger than about 3 hours → say so, and show in the card a split into two stages
      (`Sxxa`, `Sxxb`). The owner decides; on «go», change the table and build the first part.
-   - The last line: «Say "go", or tell me what to change.»
+   - **No gate yet.** A project from solo ≤ 0.5, or one where the owner removed the gate, has no
+     `scripts/gate.sh`: add «install the gate (`gate.md`)» to the card once; the owner can remove it.
+   - **The first code stage** (the repo has no app code yet). Its card includes, unless the owner
+     removes them: the project structure (the official generator, non-interactive, when one
+     exists), the folder architecture by feature (`names-and-folders.md`), a formatter and a
+     linter, a test runner, one smoke test of the thinnest path, `.gitignore` (`.env` ignored),
+     `CLAUDE.md` from `../templates/CLAUDE.md`, and the gate from `gate.md`. No feature work in
+     it: the first feature is the next stage.
+
+   **The review of the card** — in the same reply, after the card or the proposal: `review.md`
+   steps 1–4. Codex (else `solo-reviewer`) reads the card. Claude verifies each finding and
+   recommends «now» or «later» for it. Then the last line: «Say "go" — I take my recommendation.
+   Or tell me what to change.»
 
    Do not wait when the owner already said «go» for this stage, or said «build the next stages
-   without a talk».
-3. **Go.** The owner says «go» / «делай» / «ок» → set the status to `building` and write
-   `Done when` into the stage section. Any other answer → apply it (a long answer:
-   through its structured prompt), show only the changed lines of the card, and wait again.
-4. **Build** — you are the developer.
-   - Follow `CLAUDE.md` and the existing code. Read only the code that the stage touches.
-   - Design by `solid.md`: one responsibility for each module; external services, the clock and
-     random values behind small interfaces that tests can fake. Apply it to this stage's code only.
-   - Name and place the code by `names-and-folders.md`: each new name tells what the code does,
-     and a new file goes into the folder of its feature. Do not rename or move other code.
-   - Tests: write a test where the logic is not trivial or a regression would be silent. Auth,
-     money, data loss or security → test first.
-   - No new dependency without a reason; a notable one gets a line in `## Decisions`. New ideas go
-     to `## Later` in `docs/PLAN.md`, not into this stage.
-   - The owner asked for a role («QA on this stage», «review it», «research X», «designer»,
-     «check the UX») → `roles.md`.
-5. **No gate yet.** A project from solo ≤ 0.5, or one where the owner removed the gate, has no
-   `scripts/gate.sh`: add «install the gate (`gate.md`)» to the card once; the owner can remove it.
-   **The first code stage** (the repo has no app code yet). Its card includes, unless the owner
-   removes them: the project structure (the official generator, non-interactive, when one exists),
-   the folder architecture by feature (`names-and-folders.md`, recorded in `CLAUDE.md` →
-   `Structure` and in `## Decisions`), a formatter and a linter, a test runner, one smoke test of
-   the thinnest path, `.gitignore` (`.env` ignored), `CLAUDE.md` from `../templates/CLAUDE.md`
-   with the commands that worked, and the gate from `gate.md`. No feature work in it: the first feature is the next stage.
-6. **Verify — both parts:**
-   1. The gate (`scripts/gate.sh`) or the `CLAUDE.md` commands are green. When the stage has a QA
-      lock, `../scripts/qa-lock.sh check <Sxx>` passes.
-   2. A real run: start the app and check every `Done when` item — curl or CLI output, or a browser
-      check (Playwright or Chrome tools when available; otherwise tell the owner what to click).
-      Keep short evidence.
-   Still red after 3 honest attempts → stop. Tell the owner what fails and what you tried. Wait.
-7. **Record:**
-   - `docs/PLAN.md`: the status is `done`; a `Result` line in the stage section (what was built,
-     the commit).
-   - `## Decisions`: one line for each choice that is hard to reverse — `**Sxx** — decision — why`.
-     A project from solo ≤ 0.5 with `docs/DECISIONS.md` → write there instead.
-   - `CLAUDE.md`: when a new command or convention appeared.
-   - `docs/IDEA.md`: only when reality contradicted it — a small edit; say it in the end block.
-8. **Commit** — one commit with the code and the docs. Subject `stage(Sxx): <title>`, a body of
-   1–3 lines, trailer `Solo-Stage: Sxx`. The first commit of the project also holds
-   `docs/IDEA.md` and `docs/PLAN.md`. A decision-only stage commits only the docs; when the next
-   stage starts at once, its commit can hold them instead. When the pre-commit hook blocks, fix
-   the cause — never bypass it.
-9. **Self-check (5)**: (1) the gate or the commands are green — the output is in hand (a
-   decision-only stage: n/a); (2) every `Done when` was checked by a real run — evidence in hand;
-   (3) the stage is `done` in `docs/PLAN.md`; (4) the commit exists with the `Solo-Stage` trailer;
-   (5) `git status` is clean. Fix and re-check ≤ 2 cycles; report anything unresolved.
-10. **End block** (`handoff.md`), then, in the same reply, step 2 for the next `todo` stage.
+   without a talk». Then take your own recommendation for each finding.
+3. **Go.** The owner says «go» / «делай» / «ок» → do these steps, then run the loop from phase 2
+   (`loop.md`):
+   1. The findings «now» go into the card. Each finding «later» gets one line in `## Later`:
+      `(review of Sxx) <the finding> — <the change that you recommend>`.
+   2. Write the accepted card into the stage section `### Sxx — <title>`, in STE English:
+      `Plan` (the bullets of «What I will do», with the findings «now»), `Done when`, and `Review`
+      (one line: the reviewer and the numbers, for example «Codex: 6 findings — 3 in the card, 2 in
+      Later, 1 dropped»). Add a `Roles` line when the owner asked for a role for this stage
+      («QA on this stage», «check it like a user», «check the UX»). Keep the `Details` of the
+      owner. The build agent reads only the disk: the section must hold the full card.
+   3. Set the status to `building`. Make no commit: the stage commit holds these changes.
+
+   **A decision-only stage** has no build and no QA: record the decision in `## Decisions`, set
+   the status to `done`, commit only the docs (`stage(Sxx): <title>`, trailer `Solo-Stage: Sxx`),
+   and start step 2 for the next stage. When the next stage starts at once, its commit can hold
+   the docs instead.
+
+   Any other answer → apply it (a long answer: through its structured prompt), show only the
+   changed lines of the card or of the recommendations, and wait again. «take 2 now» or «defer 1»
+   changes the recommendation of a finding. The review runs again only on `/solo review`.
+4. **Build** → phase 2 of `loop.md`: the agent `solo-developer` runs `build.md` in a fresh
+   context and makes the stage commit.
+5. **QA and fix** → phase 3 of `loop.md`: the reviewer reads the commits of the stage, and a fresh
+   `solo-developer` fixes the true findings and makes the `qa:` commit.
+6. **The next stage** → phase 4 of `loop.md`: the end block, then step 2 for the next `todo`
+   stage.
 
 ## Resume
 
-- A stage in `talk` → show the card, the proposal or the question again, briefly, and wait.
-- A stage in `building` → look at `git status` and the diff. Say in one line where you resume.
-  Continue at step 4, or at step 6 when the code looks complete.
+- A stage in `talk` → show the card and the findings with your recommendations again, briefly, and
+  wait. This conversation has no review of the card (for example, after `/clear`) → run it first.
+- A stage in `building` → the loop continues at phase 2. A new agent reads `git status` and the
+  diff, and continues from them.
+- The newest `stage(` commit changed code and has no `qa:` or `tidy:` commit after it → the loop
+  continues at phase 3.

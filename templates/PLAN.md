@@ -32,8 +32,11 @@ shows «What I will do». Status: `todo` · `talk` · `building` · `done`.
 ### S01 — <title>
 
 - Details: <the structured prompt of the owner's details for this stage>
+- Plan: <the accepted card: the bullets of «What I will do», with the findings «now» of the review>
 - Done when: <a check a person can see when they run it>
-- Result: <what was built> — `<short-sha>`
+- Review: <the reviewer of the card and the numbers: in the card, in Later, dropped>
+- Result: <what was built>
+- QA: <the reviewer of the commits and the numbers: fixed, in Later, dropped>
 
 ## Decisions
 

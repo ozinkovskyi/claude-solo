@@ -1,10 +1,11 @@
-# Roles — on request only
+# Roles — the loop, and the roles on request
 
-The owner is the architect and decides. The role agents run **only when the owner asks** for them
-in words: «QA on this stage», «review this stage», «research X», «architect: look at Y»,
-«designer», «check the UX». The command `/solo designer` (`designer.md`) runs the designer too.
-They prepare and check; they never decide. Without a request, a stage runs with the developer
-(you) and the gate only.
+The owner is the architect and decides. Two agents work in each stage of the loop (`loop.md`)
+without a request: `solo-developer` builds and fixes in a fresh context, and the reviewer (Codex,
+else `solo-reviewer`) reads the card before «go» and the commits after the build. The other role
+agents run **only when the owner asks** for them in words: «QA on this stage», «review this
+stage», «research X», «architect: look at Y», «designer», «check the UX». The command
+`/solo designer` (`designer.md`) runs the designer too. They prepare and check; they never decide.
 
 | Role | Who | Can change | How the limit is enforced |
 |---|---|---|---|
@@ -12,7 +13,8 @@ They prepare and check; they never decide. Without a request, a stage runs with 
 | **Architect** | agent `solo-architect` | nothing | no Write/Edit tools |
 | **QA** | agent `solo-qa` (TESTS and RUN modes) | new test files only (TESTS); nothing (RUN) | the post-check below + `scripts/qa-lock.sh` |
 | **Designer** | agent `solo-designer` (DESIGN and AUDIT modes) | nothing | no Write/Edit tools + the designer post-check below |
-| **Developer** | the main session (you) | code and docs | the QA lock and the gate |
+| **Orchestrator** | the main session (you): the talk, the review of the card, the loop | the card and `docs/PLAN.md` in the talk; code only outside the loop (`fix`, `qa` on request, `designer`) | the QA lock and the gate |
+| **Developer** | agent `solo-developer` (BUILD and QA modes), in a fresh context | code and docs of one stage | the QA lock, the gate and the checks of `loop.md` |
 | **Reviewer** | Codex (`scripts/codex-review.sh`), or agent `solo-reviewer` | nothing | Codex read-only sandbox; no Write/Edit tools |
 | **Quality gates** | `scripts/gate.sh` + `.githooks/pre-commit` + `.claude/hooks/solo-guard.sh` | — | git runs the pre-commit hook for every commit; the guard asks the owner before a bypass |
 
@@ -21,13 +23,15 @@ They prepare and check; they never decide. Without a request, a stage runs with 
 | «research X», «architect» | `solo-architect` | before the card: use its output to write **one** recommendation in the card — never show the owner its options as a menu |
 | «designer», «UX for this stage», «design X» | `solo-designer` DESIGN mode | before the card: use its design to write the card (the flow, the states, the visible text) — **one** design, never a menu |
 | «QA on this stage», «tests first» | `solo-qa` TESTS mode, then the post-check and the lock | after «go», before the build |
-| «check it like a user» | `solo-qa` RUN mode | after the build, before the commit |
-| «check the UX», «designer: look at it», «UX audit» | `solo-designer` AUDIT mode | after the build, before the commit; or at any time, on the whole product |
-| «review this stage» | the reviewer, range `--uncommitted` | after the build, before the commit |
+| «check it like a user» | `solo-qa` RUN mode | in the loop: after the stage commit, and its findings go to the QA phase; outside the loop: after the build, before the commit |
+| «check the UX», «designer: look at it», «UX audit» | `solo-designer` AUDIT mode | the same as RUN mode; or at any time, on the whole product |
+| «review this stage» | the reviewer, range `--uncommitted` | outside the loop: after the build, before the commit. In the loop, phase 3 already reviews each stage |
 
 ## Dispatch
 
-- Use `subagent_type: solo-architect | solo-designer | solo-qa | solo-reviewer`. When that type is not in the
+- Only the main session starts agents. An agent cannot start another agent: the roles of a stage
+  in the loop run from the main session, before or after the agent `solo-developer`.
+- Use `subagent_type: solo-architect | solo-designer | solo-developer | solo-qa | solo-reviewer`. When that type is not in the
   list of available agents (not installed, or not loaded yet — a restart loads it), use
   `general-purpose` and put the body of `../agents/solo-<role>.md` (the text after the
   frontmatter) at the start of the prompt. The post-checks run in both cases.
@@ -45,6 +49,7 @@ They prepare and check; they never decide. Without a request, a stage runs with 
 | QA, TESTS mode | «Mode: TESTS»; the stage id, its `Details` and `Done when`; `docs/IDEA.md`; the interface from the card; and the limits line below, word for word |
 | QA, RUN mode | «Mode: RUN»; the stage id, its `Details` and `Done when`; the interface; the dev command from `CLAUDE.md` |
 | Reviewer | the output of `../scripts/codex-review.sh --print-brief <range> [--focus …]` |
+| Developer | the prompt of BUILD or QA mode in `loop.md`, word for word |
 
 The QA limits line (put it into every TESTS brief, with N = 8, or 12 for auth, money, data loss or security):
 
@@ -68,8 +73,10 @@ browser tool can write a file too.
    it.
 4. DESIGN mode: write the card from the design. Put the `Needs a decision from the owner` lines
    into the card, each with the simplest reading that you recommend.
-5. AUDIT mode: show the verified findings as a numbered list, each with the fix. The owner says in
-   words what to fix. The fixes go into the current stage, or into a `ux:` commit after an audit
+5. AUDIT mode in the loop (`loop.md` phase 2 step 6): do steps 1 and 2, skip step 3, and give
+   the findings to phase 3. The agent `solo-developer` verifies and decides them.
+   AUDIT mode outside the loop: show the verified findings as a numbered list, each with the fix.
+   The owner says in words what to fix. The fixes go into the current stage, or into a `ux:` commit after an audit
    of the whole product (`designer.md` step 7). Not fixed: high/med → `## Later` in
    `docs/PLAN.md`; low → dropped, listed in the end block.
 
@@ -101,10 +108,11 @@ browser tool can write a file too.
   Never skip the review silently.
 - `claude` → `solo-reviewer` with the `--print-brief` output.
 - The reviewer: Codex when `command -v codex` succeeds, else `solo-reviewer`. The owner can name it.
-- Range: a stage → `--uncommitted`; the `qa` command → `--base <base>`; the `review` command (the
-  plan of a stage before «go») → `--plan <file>`.
-- **Verify every finding yourself** — open the line, or repeat the QA step. Drop false positives
-  and name them: the other model can be wrong too.
-- Show the verified findings as a numbered list, each with the fix you recommend. The owner says
-  in words what to fix. Not fixed: high/med → `## Later` in `docs/PLAN.md`; low → dropped, listed
-  in the end block.
+- Range: the card before «go» (the review of the talk, and `/solo review`) → `--plan <file>`;
+  phase 3 of the loop and `/solo qa` → `--base <base>`; «review this stage» → `--uncommitted`.
+- **Verify every finding** — open the line, or repeat the QA step. Drop false positives and name
+  them: the other model can be wrong too. In phase 3 of the loop, the agent `solo-developer`
+  verifies and decides them (`qa.md` → «The fix in the loop»).
+- Outside the loop, show the verified findings as a numbered list, each with the fix you
+  recommend. The owner says in words what to fix. Not fixed: high/med → `## Later` in
+  `docs/PLAN.md`; low → dropped, listed in the end block.

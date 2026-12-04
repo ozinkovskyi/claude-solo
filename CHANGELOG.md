@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.13.0 — 2026-12-04 · The loop: a review before «go», then the build and the QA without the owner
+
+- The loop is the main flow of `/solo` and `/solo stage` (new `references/loop.md`). The owner
+  decides one time for each stage, at «go». Then the build, the QA and the fix run without the
+  owner, and the talk of the next stage starts.
+- The talk: Claude shows the card, and in the same reply Codex (else `solo-reviewer`) reviews it.
+  Claude verifies each finding and recommends «now» (into the card) or «later» (into `## Later`).
+  «go» takes the recommendations; «take 2 now» or «defer 1» changes them.
+- On «go», the full card goes into the stage section (`Plan`, `Done when`, `Review`): the build
+  reads only the disk.
+- Fresh context instead of `/clear`: Claude cannot type `/clear`, so each phase after «go» starts in
+  a new agent. New agent `agents/solo-developer.md`: BUILD mode builds the stage and makes the
+  `stage(Sxx)` commit; QA mode verifies the findings of a Codex review of the commits, fixes the
+  true ones, puts the large ones in `## Later` and makes the `qa:` commit. It never asks the owner:
+  when it is blocked, it reports `RESULT: BLOCKED`, and the loop stops.
+- Each phase also runs alone: `/solo review` (the card again), the new `/solo build [Sxx]`
+  (`references/build.md`), and `/solo qa` (the owner selects the fixes).
+- `/solo` continues the loop from the disk: a stage in `building` → the build; a stage commit
+  without a `qa:` commit after it → the QA. A `/clear` at any point loses nothing.
+- The stage section of `templates/PLAN.md` has the lines `Plan`, `Review` and `QA`.
+- After an update, run `scripts/install-agents.sh`.
+
 ## 0.12.0 — 2026-12-02 · Structured prompts by default
 
 - New `references/structured-prompt.md`. Claude writes each dictated or typed text of the owner as a

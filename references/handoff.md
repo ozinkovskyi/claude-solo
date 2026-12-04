@@ -14,11 +14,12 @@ Then the next step, in the same reply:
 |---|---|
 | `idea` | «Tell the plan: the stages in order.» |
 | `plan` | the talk of the first stage (`stage.md` step 2) |
-| `stage` | the talk of the next stage; nothing open → «The plan is done» and ask for the next stages |
-| `review` | one line: which findings to take into the card, or «go» for the card as it is |
+| `stage` (the loop) | after the QA of the stage: the talk of the next stage, with the review of its card; nothing open → «The plan is done» and ask for the next stages |
+| `build` | one line: «`/solo` continues the loop: the QA of Sxx.» |
+| `review` | «Say "go" — I take my recommendation. Or tell me what to change.» |
 | `designer` | DESIGN: «Say "go", or tell me what to change.» · AUDIT: one line: which findings to fix; after a `ux:` commit, the talk of the next stage |
 | `fix` | one line: the stage to resume, named explicitly |
-| `qa` | the talk of the next stage |
+| `qa` | `/solo` continues the loop: the talk of the next stage |
 
 ## Rules
 
@@ -29,5 +30,7 @@ Then the next step, in the same reply:
 - `/clear` is optional: say «`/clear` is safe now — `/solo` resumes from disk» only when the
   context is large.
 - After the gate was installed: say that a restart of Claude Code loads the guard hook.
-- After 4 stages since the last `qa:` or `tidy:` commit, add one line: «A review by another model
-  is available: `/solo qa`.» Never run it without the owner.
+- After a stage of the loop, the `Done` line has the two commits (`stage(Sxx)` and `qa:`), and one
+  line tells the QA findings: fixed, in `## Later`, dropped.
+- A `stage(` commit without a `qa:` commit after it (for example, after `/solo build`) → one line:
+  «`/solo` runs the QA of Sxx.»
